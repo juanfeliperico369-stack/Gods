@@ -1,0 +1,58 @@
+# Relevo · God Of The Gods
+
+*28 de diciembre de 2026 · versión 1.0.0 · rama `claude/upbeat-bell-dh083d`.*
+
+## Prompt maestro
+Copia desde aquí en la IA que siga:
+
+> Continúas **God Of The Gods**, un juego de pelea 3D con aire de cómic donde pelean todos los dioses, creado por One Zero (Infinite Tree). Repositorio: `juanfeliperico369-stack/Gods`.
+>
+> **Lee en este orden:** `docs/RELEVO.md`, `docs/PLAN-VIVO.md`, `docs/BIBLIA.md` y la skill `god-of-the-gods-desarrollo`. Después abre el código que vayas a tocar.
+>
+> **Cómo trabaja el autor:**
+> - Todo sale profesional y completo. Nada a medias ni de muestra.
+> - Diseño propio. De otros juegos se toman ideas de juego, nunca arte, nombres, música ni código.
+> - Que sea divertido, atractivo, fácil de entender y profundo.
+> - Verifica con la sintaxis, las conexiones y las pruebas cortas. Las largas, solo si las pide o antes de publicar.
+> - Poco chat, sin capturas y sin repetirle lo que ya sabe. Gasta lo justo.
+> - Si te corrige algo, corrígelo de una vez. No audites a otras IA salvo que lo pida.
+> - El plan cambia: vuelve atrás cuando haga falta.
+> - Propón ideas en `docs/PROPUESTAS.md`. Tienes permiso para tomar decisiones de diseño, y las dudas van en `docs/PREGUNTAS-PENDIENTES.md`.
+> - Si algo pide más esfuerzo o un modelo más capaz, díselo.
+>
+> **Lo que no se negocia:** rama y PR, nunca directo a `main` ni `push --force`; ninguna llave ni dato personal en el repositorio; un solo archivo HTML sin internet; español de Colombia primero; no romper las partidas `gotg.v1`; ninguna compra da ventaja; cada verdad con su fuente; se critica al personaje y no a quien cree; ningún nombre de IA en lo que ve quien juega.
+>
+> **Lo primero que falta:** § «Lo que sigue» de este documento.
+>
+> **Al terminar:** estados en `PLAN-VIVO.md`, una línea en `BITACORA.md`, este relevo al día, y al autor un resumen de cinco a diez líneas que diga también lo que no se probó.
+
+## Lo que sigue
+1. Lo que el autor diga después de jugar.
+2. Probar en aparatos reales: celular modesto, Windows y Mac.
+3. Acercar el equilibrio: Tiamat y Atenea ganan mucho; Sedna, La Llorona y Viracocha pierden mucho.
+4. Mitos, diálogos e historia en portugués.
+5. Reasignar los botones del mando.
+6. Los códigos reales de anuncios cuando el autor tenga cuenta.
+7. La auditoría: `PROMPT-AUDITORIA.md`.
+
+## Comandos
+| Para | Comando |
+|---|---|
+| Preparar | `npm ci` |
+| Construir | `npm run construir` |
+| Prueba corta (20 segundos) | `npm run prueba` |
+| Prueba en navegador (1 minuto) | `node tests/navegador.cjs` |
+| Historia y panteón en documento | `node tools/libro.mjs` |
+| Página completa | `node tools/sitio.mjs` |
+| Todo en un HTML | `node tools/todo.mjs` |
+| APK · Play · computador | `tools/apk.sh` · `tools/aab.sh` · `tools/escritorio.sh` |
+| Ganancias · Imágenes | `node tools/ganancias.mjs` · `node tools/capturas.cjs es` |
+
+Las construcciones de Android piden la llave por variables de entorno. La tiene el autor.
+
+## Trampas conocidas
+- El combate (`src/nucleo/`) no sabe nada de la pantalla. Si metes ahí algo visual, la simulación deja de servir.
+- El azar sale siempre de `azar.js`. `Math.random` en el núcleo rompe la repetición.
+- `docs/HISTORIA.md` y `docs/PANTEON.md` se generan: edita `src/datos/`.
+- `descargas/` guarda la APK y los programas de la versión publicada. Al cambiar el juego hay que volver a construirlos.
+- Después de `tools/aab.sh` queda `android/play/build/`: no se sube.

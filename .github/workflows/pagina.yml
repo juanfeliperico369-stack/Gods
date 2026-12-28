@@ -1,0 +1,27 @@
+# Al unir a main: comprueba y publica la página oficial. En GitHub: Settings → Pages → Source: «GitHub Actions» (una sola vez).
+name: Página
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pagina
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && npm rebuild esbuild
+      - run: npm run construir && npm run prueba && node tools/sitio.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist/sitio }
+      - id: d
+        uses: actions/deploy-pages@v4

@@ -4,3 +4,8 @@ dist/
 *.jks
 *.p12
 .env
+android/play/build/
+.gradle/
+*.aab
+*.apk
+!descargas/*.apk

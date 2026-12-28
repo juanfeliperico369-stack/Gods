@@ -16,10 +16,11 @@ GOOS=windows GOARCH=amd64 $G -ldflags "-s -w -H windowsgui" -o w/GodOfTheGods.ex
 GOOS=darwin GOARCH=amd64 $G -ldflags "-s -w" -o m-amd64 . ; GOOS=darwin GOARCH=arm64 $G -ldflags "-s -w" -o m-arm64 .
 GOOS=linux GOARCH=amd64 $G -ldflags "-s -w" -o GodOfTheGods-l .
 # Windows: un solo programa
-(cd w && zip -q9 "../../GodOfTheGods$S-$V-Windows.zip" GodOfTheGods.exe)
+cp "$R/docs/legal/LICENCIAS-PC.txt" w/LICENCIAS.txt
+(cd w && zip -q9 "../../GodOfTheGods$S-$V-Windows.zip" GodOfTheGods.exe LICENCIAS.txt)
 # Mac: aplicación universal
 A="God Of The Gods.app/Contents"; mkdir -p "$A/MacOS" "$A/Resources"
-python3 "$R/tools/iconos_escritorio.py" --universal m-amd64 m-arm64 "$A/MacOS/GodOfTheGods"; chmod +x "$A/MacOS/GodOfTheGods"; cp gotg.icns "$A/Resources/"
+python3 "$R/tools/iconos_escritorio.py" --universal m-amd64 m-arm64 "$A/MacOS/GodOfTheGods"; chmod +x "$A/MacOS/GodOfTheGods"; cp gotg.icns "$R/docs/legal/LICENCIAS-PC.txt" "$A/Resources/"
 cat > "$A/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -34,7 +35,7 @@ cat > "$A/Info.plist" <<P
 P
 zip -qry9 "../GodOfTheGods$S-$V-Mac.zip" "God Of The Gods.app"
 # Linux: programa, ícono e instalador del acceso directo
-mkdir -p GodOfTheGods; cp GodOfTheGods-l GodOfTheGods/GodOfTheGods; cp "$R/web/icon-512.png" GodOfTheGods/god-of-the-gods.png
+mkdir -p GodOfTheGods; cp GodOfTheGods-l GodOfTheGods/GodOfTheGods; cp "$R/docs/legal/LICENCIAS-PC.txt" GodOfTheGods/LICENCIAS.txt; cp "$R/web/icon-512.png" GodOfTheGods/god-of-the-gods.png
 cat > GodOfTheGods/instalar.sh <<'P'
 #!/bin/sh
 # Pone God Of The Gods en el menú de aplicaciones (solo para tu usuario). No necesita permisos de administrador.

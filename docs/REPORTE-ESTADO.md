@@ -1,0 +1,31 @@
+# Cómo está el proyecto hoy
+
+*28 de diciembre de 2026 · versión 1.0.0.*
+
+## En corto
+El juego está completo y se puede jugar de principio a fin. **No está listo para vender:** nadie lo ha jugado todavía fuera de este equipo, y faltan decisiones y cuentas que solo puede abrir el autor.
+
+## Lo comprobado
+| Prueba | Resultado |
+|---|---|
+| 8.580 combates entre las 66 figuras | Ninguno se queda pegado. Duran 42 segundos en promedio |
+| Equilibrio | La más fuerte gana 71 % (Tiamat) y la más débil 32 % (Sedna). Hay que acercarlas |
+| Conexiones: 100 combates, 120 textos en 11 idiomas | Todo existe y se encuentra |
+| 15 pantallas en un celular simulado de 412 × 860 | Nada se sale ni hay botones pequeños |
+| Cálculo por cuadro | 0,03 milésimas de segundo |
+| APK | Construida y firma válida |
+| Paquete de Google Play | Construido, con anuncios de prueba |
+
+## Lo que nadie ha comprobado
+- **En un celular real:** velocidad, calor, sonido y toque. La medida de velocidad es de las reglas, no del dibujo.
+- **En Windows y Mac:** los programas se construyeron desde Linux y no se han abierto.
+- **Compras y anuncios:** necesitan la cuenta de Play.
+- **Los idiomas:** ninguna persona nativa los leyó.
+- **Las fuentes de los mitos:** las reunió una IA. Hay que cotejarlas.
+- **Accesibilidad:** ninguna persona con discapacidad la ha probado.
+
+## Riesgos, del más grave al menos
+1. Una queja religiosa o un veto en algún país.
+2. Que el nombre no se pueda registrar.
+3. Que la página gratis le quite ventas a Steam.
+4. Perder la llave de firma.

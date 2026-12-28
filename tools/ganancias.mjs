@@ -1,9 +1,9 @@
 // Simulación de ganancias a 24 meses: 4.000 corridas por escenario. Todo supuesto está aquí arriba para que se pueda cambiar. Uso: node tools/ganancias.mjs
 import { xpPara } from '../src/nucleo/progreso.js'; import { azar } from '../src/nucleo/azar.js';
 const E = {
-  pesimista: { inst: [300, 900], crece: .97, d: .52, ecpm: [1.2, 2.5], paga: [.002, .005], don: .0004, pc: [120, 350], cola: .045, precio: 3.3, promo: 0, web: .1 },
-  base: { inst: [2000, 5500], crece: 1.01, d: .66, ecpm: [2, 4.5], paga: [.006, .012], don: .0008, pc: [900, 2600], cola: .065, precio: 3.5, promo: 100, web: .12 },
-  optimista: { inst: [12000, 32000], crece: 1.03, d: .76, ecpm: [3.5, 8], paga: [.012, .024], don: .0012, pc: [7000, 18000], cola: .08, precio: 3.7, promo: 400, web: .15 }
+  pesimista: { inst: [300, 900], crece: .97, d: .52, ecpm: [1.2, 2.5], paga: [.002, .005], don: .0004, pc: [50, 220], cola: .045, precio: 3.3, promo: 0, web: .1 },
+  base: { inst: [2000, 5500], crece: 1.01, d: .66, ecpm: [2, 4.5], paga: [.006, .012], don: .0008, pc: [350, 1100], cola: .065, precio: 3.5, promo: 100, web: .12 },
+  optimista: { inst: [12000, 32000], crece: 1.03, d: .76, ecpm: [3.5, 8], paga: [.012, .024], don: .0012, pc: [5000, 14000], cola: .08, precio: 3.7, promo: 400, web: .15 }
 };
 const N = 4000, med = (l, q) => l[Math.floor(l.length * q)], $ = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n / 10) * 10).toLocaleString('es-CO');
 // Cuántos niveles sube una persona: juega una cantidad de combates muy desigual (muchos prueban, pocos se quedan) y cada nivel es un anuncio
