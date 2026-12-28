@@ -1,6 +1,6 @@
 ---
 name: god-of-the-gods-desarrollo
-description: Trabajar en God Of The Gods (repositorio Gods), el juego de pelea 3D con estilo cómic donde pelean todos los dioses. Úsala al tocar su combate, figuras, historia, crónicas, El Umbral, menús, idiomas, accesibilidad, tienda, APK, programas de computador, página o documentos; también al agregar un dios, un mito o un idioma.
+description: (Vive en el repositorio Gods.) Trabajar en God Of The Gods (repositorio Gods), el juego de pelea 3D con estilo cómic donde pelean todos los dioses. Úsala al tocar su combate, figuras, historia, crónicas, El Umbral, menús, idiomas, accesibilidad, tienda, APK, programas de computador, página o documentos; también al agregar un dios, un mito o un idioma.
 ---
 # God Of The Gods · desarrollo
 
