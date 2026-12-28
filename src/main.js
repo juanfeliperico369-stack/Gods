@@ -1,6 +1,6 @@
 // Arranque: una escena, una partida, un bucle. Las pantallas viven en ui.js; el combate, en pelea.js; el mundo, en mundo.js.
 import { Escena } from './vista/escena.js'; import { Entrada } from './entrada.js'; import { carga, guarda, vestir, logrosNuevos } from './nucleo/progreso.js'; import { DIOSES, POR_ID, esFeViva } from './datos/dioses.js'; import { QUIETOS } from './datos/historia.js'; import { dioOlvidado } from './nucleo/cronica.js';
-import { ponIdioma, detecta, t, L } from './datos/idiomas.js'; import { TX } from './datos/textos.js'; import { enciende, tictac, duerme, suena, musica } from './audio.js'; import { $, $$, el, esc as X } from './dom.js'; import { CANAL } from './config.js'; import { PANTALLAS } from './ui.js';
+import { ponIdioma, detecta, t, L } from './datos/idiomas.js'; import { TX } from './datos/textos.js'; import { enciende, tictac, duerme, suena, musica } from './audio.js'; import { $, $$, el, esc as X } from './dom.js'; import { CANAL } from './config.js'; import { conecta } from './tienda.js'; import { PANTALLAS } from './ui.js';
 import { Pelea } from "./pelea.js";
 export class Juego {
   constructor() {
@@ -9,7 +9,7 @@ export class Juego {
     ponIdioma(this.p.aj.idioma || detecta()); this.esc = new Escena($('#lienzo'), this.p.aj); this.en = new Entrada(this.p.aj); this.en.alTocar = () => { this.juego?.teclas?.(); document.body.dataset.uso = this.en.ultimo; }; document.body.dataset.uso = this.en.ultimo; this.viste_css();
     addEventListener('keydown', e => this.tecla(e)); document.addEventListener('visibilitychange', () => { duerme(document.hidden); if (document.hidden) { this.guarda(); if (this.juego?.c && !this.juego.c.fin) this.pausa(); } }); document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.closest('.tactil') && !b.disabled) suena(b.classList.contains('pri') ? 'ok' : 'ui'); });
     this.esc.r.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); this.guarda(); }); this.esc.r.domElement.addEventListener('webglcontextrestored', () => location.reload());
-    this.ult = 0; this.portada(); requestAnimationFrame(q => this.cuadro(q));
+    conecta(this, (k) => this.brinda(`<b>${X(L(TX.compra[k] || TX.compra.error))}</b>`)); this.ult = 0; this.portada(); requestAnimationFrame(q => this.cuadro(q));
   }
   cuadro(q) {
     requestAnimationFrame(w => this.cuadro(w)); const dt = Math.min(.1, (q - this.ult) / 1000 || .016); this.ult = q; if (document.hidden) return;
