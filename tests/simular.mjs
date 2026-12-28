@@ -19,5 +19,5 @@ if (!isMainThread) {
   console.log(`${R.length} combates en ${((Date.now() - ini) / 1000).toFixed(1)} s · mediana ${T[T.length >> 1].toFixed(0)} s (p10 ${T[T.length * .1 | 0].toFixed(0)}, p90 ${T[T.length * .9 | 0].toFixed(0)})`);
   console.log('arriba:', L.slice(0, 8).map(q => q.join(' ')).join(' · ')); console.log('abajo:', L.slice(-8).map(q => q.join(' ')).join(' · '));
   if (process.argv[3]) console.log(Object.entries(x).map(([k, q]) => k + ' ' + pc(q)).join(' · '));
-  if (malos || L[0][1] > 78 || L.at(-1)[1] < 22) { console.error('FALLA:', malos, 'combates pegados o equilibrio fuera de 22–78 %'); process.exit(1); }
+  if (malos || L[0][1] > 62 || L.at(-1)[1] < 38) { console.error('FALLA:', malos, 'combates pegados o equilibrio fuera de 38–62 %'); process.exit(1); }
 }

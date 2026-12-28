@@ -1,6 +1,6 @@
 # Relevo · God Of The Gods
 
-*28 de diciembre de 2026 · versión 1.0.0 · rama `claude/upbeat-bell-dh083d`.*
+*28 de diciembre de 2026 · versión 1.0.1 · rama `claude/upbeat-bell-dh083d`.*
 
 ## Prompt maestro
 Copia desde aquí en la IA que siga:
@@ -29,11 +29,10 @@ Copia desde aquí en la IA que siga:
 ## Lo que sigue
 1. Lo que el autor diga después de jugar.
 2. Probar en aparatos reales: celular modesto, Windows y Mac.
-3. Acercar el equilibrio: Tiamat y Atenea ganan mucho; Sedna, La Llorona y Viracocha pierden mucho.
-4. Mitos, diálogos e historia en portugués.
-5. Reasignar los botones del mando.
-6. Los códigos reales de anuncios cuando el autor tenga cuenta.
-7. La auditoría: `PROMPT-AUDITORIA.md`.
+3. Mitos, diálogos e historia en portugués.
+4. Reasignar los botones del mando.
+5. Los códigos reales de anuncios cuando el autor tenga cuenta.
+6. La auditoría: `PROMPT-AUDITORIA.md`.
 
 ## Comandos
 | Para | Comando |
@@ -46,6 +45,7 @@ Copia desde aquí en la IA que siga:
 | Página completa | `node tools/sitio.mjs` |
 | Todo en un HTML | `node tools/todo.mjs` |
 | APK · Play · computador | `tools/apk.sh` · `tools/aab.sh` · `tools/escritorio.sh` |
+| Equilibrio entre figuras (1 minuto) | `node tools/equilibrio.mjs` |
 | Ganancias · Imágenes | `node tools/ganancias.mjs` · `node tools/capturas.cjs es` |
 
 Las construcciones de Android piden la llave por variables de entorno. La tiene el autor.

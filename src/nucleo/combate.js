@@ -20,12 +20,12 @@ export const NADA = Object.freeze({ mx: 0, mz: 0 });
 
 function luchador(d, lado, m = {}) {
   const [fue, vel, def, esp] = d.s;
-  const hp = Math.round((196 + def * 17) * (m.vida || 1));
+  const k = d.k || 1, hp = Math.round((196 + def * 17) * k * (m.vida || 1)); // k: ajuste fino de src/datos/equilibrio.js
   return {
     d, lado, x: lado ? 2.6 : -2.6, y: 0, z: 0, px: lado ? 2.6 : -2.6, py: 0, pz: 0, vx: 0, vy: 0, vz: 0, rot: lado ? -Math.PI / 2 : Math.PI / 2,
     hp, hpMax: hp, guardia: 100, es: 60 + (m.es || 0), st: 'idle', t: 0, dur: 0, mov: null, buf: null, bufT: 0, golpeado: false,
     combo: 0, comboT: 0, recibidos: 0, esquivaT: 0, inv: 0, escudo: 0, escudoT: 0, verdad: 0, verdadUsada: 0, gT: 99, hereje: 1,
-    dano: (.82 + .06 * fue) * (m.dano || 1), rap: .88 + .045 * vel, res: m.res || 1, ganaEs: (.8 + .09 * esp) * (m.ganaEs || 1), ganaFe: m.ganaFe || 1, ven: m.ven || 8,
+    dano: (.82 + .06 * fue) * k * (m.dano || 1), rap: .88 + .045 * vel, res: m.res || 1, ganaEs: (.8 + .09 * esp) * (m.ganaEs || 1), ganaFe: m.ganaFe || 1, ven: m.ven || 8,
     lejos: 0, sinGolpe: 0, destino: d.dog === 'destino' ? 1 : 0, sombra: 0, stats: { golpes: 0, max: 0, parry: 0, dano: 0, poder: 0, agarre: 0 }
   };
 }

@@ -1,4 +1,4 @@
-import { idioma } from './idiomas.js';
+import { idioma } from './idiomas.js'; import { PESO } from './equilibrio.js';
 // El elenco. Una línea por figura, campos separados por ~ y español|inglés adentro:
 // id~nombre~panteón~stats(fuerza velocidad defensa espíritu)~dogma~estilo~cuerpo,cabeza,pelo,barba,corona,arma,extras,piel,ropa,metal,acento,brillo,escala
 // ~poder1~poder2~poder3~apocalipsis~título~frase al entrar~acusación (la verdad que se le dice en la Herejía)~la verdad completa, con su fuente
@@ -86,7 +86,7 @@ export function leeLook(s) {
 export const DIOSES = T.trim().split('\n').map(l => {
   const c = l.split('~'); if (c.length !== 15) throw Error('Línea mal escrita en dioses.js: ' + c[0] + ' (' + c.length + ')');
   const p = [c[7], c[8], c[9]].map(q => { const i = q.indexOf(':'); return { t: q.slice(0, i), n: P(q.slice(i + 1)) }; });
-  return { id: c[0], n: c[1], pan: c[2], s: [...c[3]].map(Number), dog: c[4], est: c[5], look: leeLook(c[6]), p, ult: P(c[10]), tit: P(c[11]), frase: P(c[12]), dato: P(c[13]), verdad: P(c[14]) };
+  return { id: c[0], k: PESO[c[0]] || 1, n: c[1], pan: c[2], s: [...c[3]].map(Number), dog: c[4], est: c[5], look: leeLook(c[6]), p, ult: P(c[10]), tit: P(c[11]), frase: P(c[12]), dato: P(c[13]), verdad: P(c[14]) };
 });
 // Nombres que cambian fuera del español
 const EN = { atenea: 'Athena', poseidon: 'Poseidon', sejmet: 'Sekhmet', odin: 'Odin', bachue: 'Bachue', shango: 'Shango', ogun: 'Ogun', oya: 'Oya', yahve: 'Yahweh', miguel: 'Michael', perun: 'Perun', yaga: 'Baba Yaga', samedi: 'Baron Samedi', llorona: 'La Llorona', mohan: 'The Mohan', cobre: 'Copper Mask', zurdo: 'Lefty Cárdenas', nadie: 'Nobody' };

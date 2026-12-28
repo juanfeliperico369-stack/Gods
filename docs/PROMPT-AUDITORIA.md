@@ -15,7 +15,7 @@ Vas a auditar **God Of The Gods** entero, como si tu nombre fuera en la portada.
 **Qué revisar**
 | Tema | Preguntas |
 |---|---|
-| Combate | ¿Hay una jugada que siempre gana? ¿Se siente el golpe? ¿Qué figuras sobran o se parecen? Acerca el equilibrio a 40–60 % |
+| Combate | ¿Hay una jugada que siempre gana? ¿Se siente el golpe? ¿Qué figuras sobran o se parecen? El equilibrio entre máquinas está en 40–60 %: ¿se mantiene con una persona jugando? |
 | Diversión | ¿En qué minuto te aburriste? ¿La Herejía sigue siendo interesante la vez cincuenta? |
 | Primera vez | ¿Alguien que no juega pelea entiende la fe en un combate? |
 | Lógica y coherencia | ¿Las decisiones cambian algo de verdad? ¿La historia se contradice? |

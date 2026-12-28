@@ -28,7 +28,7 @@ Lee primero `docs/RELEVO.md` y `docs/BIBLIA.md`.
 1. Busca **dos fuentes** del mito. Si la tradición se practica hoy, lee `docs/legal/FE-Y-RESPETO.md`.
 2. Agrega una línea en `src/datos/dioses.js` copiando la forma de otra: atributos (suman entre 13 y 18), dogma, estilo, apariencia, tres poderes, apocalipsis, frase, verdad con fuente y acusaciones falsas creíbles.
 3. Si es de una fe viva, revisa `FE_VIVA` o `FE_VIVA_ID`.
-4. `npm run construir && npm run prueba`: debe quedar entre 40 y 60 % de victorias.
+4. `node tools/equilibrio.mjs` (un minuto) y luego `npm run construir && npm run prueba`: falla si alguien gana menos de 38 % o más de 62 %.
 5. `node tools/libro.mjs`.
 
 ## Comprobar
