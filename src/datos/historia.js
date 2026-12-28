@@ -1,6 +1,5 @@
-import { idioma } from './idiomas.js';
+import { P } from './idiomas.js'; import { nombra } from './dioses.js';
 // «El Último Censo»: cien combates en diez cantos. Texto en español|inglés. Quien juega es el Testigo: la única persona que todavía no ha contestado.
-const P = (s) => { const [es, en] = s.split('|'); return { es, en: en || es }; };
 // Cada combate: rival[:condición]. v = llega en su forma verdadera · g = gigante · f = los dos frágiles · e = lleno de esencia · c = la gente ya le cree · t = un minuto · q = prueba de la quietud
 const C = [
   { id: 'carta', lugar: 'olimpo', t: 'La carta|The Letter', r: 'zurdo voreno aquilia coyote atenea:t ares hades:e medusa poseidon:c zeus:e',
@@ -51,7 +50,7 @@ export const QUIETOS = {
   nazareno: { id: 'nazareno', n: 'El Carpintero', pan: 'cr', s: [1, 1, 5, 5], dog: 'silencio', est: 'muro', quieto: 1, look: { cuerpo: 't', cabeza: 'hum', pelo: 'largo', barba: 'b', corona: '', arma: '', ex: 'r', piel: 'b07a50', ropa: 'e8e0d0', metal: 'a8906a', acento: '8a5a3a', brillo: 'fff4d8', esc: 1, colPelo: '2a1a14' }, p: [{ t: 'cura' }, { t: 'esc' }, { t: 'cura' }],
     ult: P('—|—'), tit: P('De Nazaret|Of Nazareth'), frase: P('Guarda la espada. El que vive de ella, muere de ella.|Put away your sword. Those who live by it die by it.'), verdad: P('Frente a una mujer a la que iban a apedrear dijo: «El que no tenga pecado, tire la primera piedra», y todos se fueron, empezando por los más viejos. (Juan 8:1–11)|Before a woman about to be stoned he said, “Let the one without sin throw the first stone,” and they all left, the oldest first. (John 8:1–11)') }
 };
-Object.defineProperty(QUIETOS.nazareno, 'n', { enumerable: true, configurable: true, get: () => idioma() === 'es' ? 'El Carpintero' : 'The Carpenter' });
+nombra(QUIETOS.quieto, 'Siddhartha', 'Sidarta'); nombra(QUIETOS.nazareno, 'The Carpenter', 'O Carpinteiro');
 export const CANTOS = C.map((c, i) => ({
   ...c, i, t: P(c.t), intro: c.intro.map(voz), sal: c.sal.map(voz), r: c.r.split(' ').map(q => { const [id, m = '', lu] = q.split(':'); return { id, m, lugar: lu || c.lugar }; }),
   d: c.d && { t: P(c.d[0]), o: c.d.slice(1).map(q => ({ eje: q.slice(0, 2), t: P(q.slice(3)) })) }

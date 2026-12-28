@@ -1,8 +1,13 @@
-// Interfaz en once idiomas. Una línea por texto: clave~es~en~pt~fr~it~de~ru~ja~zh~ko~hi. Los mitos y diálogos están completos en español e inglés.
+// Interfaz en once idiomas. Una línea por texto: clave~es~en~pt~fr~it~de~ru~ja~zh~ko~hi. Los mitos y diálogos están completos en español, inglés y portugués (pt.js).
+import { PT } from './pt.js';
 export const IDIOMAS = [['es', 'Español'], ['en', 'English'], ['pt', 'Português'], ['fr', 'Français'], ['it', 'Italiano'], ['de', 'Deutsch'], ['ru', 'Русский'], ['ja', '日本語'], ['zh', '简体中文'], ['ko', '한국어'], ['hi', 'हिन्दी']];
 const T = `
 historia~Historia~Story~História~Histoire~Storia~Geschichte~История~ストーリー~剧情~스토리~कहानी
 cronicas~Crónicas~Chronicles~Crônicas~Chroniques~Cronache~Chroniken~Хроники~年代記~编年史~연대기~इतिवृत्त
+dia~Reto del día~Daily trial~Desafio do dia~Défi du jour~Sfida del giorno~Prüfung des Tages~Испытание дня~今日の試練~每日试炼~오늘의 시련~आज की चुनौती
+compartir~Compartir~Share~Compartilhar~Partager~Condividi~Teilen~Поделиться~共有~分享~공유~साझा करें
+mando~Mando~Gamepad~Controle~Manette~Gamepad~Gamepad~Геймпад~コントローラー~手柄~게임패드~गेमपैड
+defabrica~Volver a los de siempre~Restore defaults~Restaurar padrão~Rétablir par défaut~Ripristina predefiniti~Standard wiederherstellen~По умолчанию~初期設定に戻す~恢复默认~기본값 복원~डिफ़ॉल्ट पर लौटें
 umbral~El Umbral~The Threshold~O Limiar~Le Seuil~La Soglia~Die Schwelle~Порог~境界の地~界域~경계의 땅~दहलीज़
 versus~Versus~Versus~Versus~Versus~Versus~Versus~Поединок~対戦~对战~대전~मुक़ाबला
 torneo~Torneo~Tournament~Torneio~Tournoi~Torneo~Turnier~Турнир~トーナメント~锦标赛~토너먼트~टूर्नामेंट
@@ -128,5 +133,9 @@ export function ponIdioma(c) { i = Math.max(0, IDIOMAS.findIndex(x => x[0] === c
 export const idioma = () => cod;
 export const detecta = () => { const n = (navigator.language || 'es').slice(0, 2); return IDIOMAS.some(x => x[0] === n) ? n : 'en'; };
 export const t = (k, v) => { let s = D[k]?.[i] ?? k; if (v) for (const q in v) s = s.replace('{' + q + '}', v[q]); return s; };
+// Textos largos: P('español|inglés'). Los demás idiomas completos viven en su archivo, por la huella del texto en español (tools/traducir.mjs dice cuáles faltan)
+export const LARGOS = { pt: PT }, huella = (s) => { let h = 2166136261; for (let k = 0; k < s.length; k++) h = Math.imul(h ^ s.charCodeAt(k), 16777619); return (h >>> 0).toString(36); }, TODOS = new Map();
+export const P = (s) => { const [es, en] = s.split('|'), o = { es, en: en || es }, h = huella(es); TODOS.set(h, o); for (const c in LARGOS) if (LARGOS[c][h]) o[c] = LARGOS[c][h]; return o; };
+export const cada = (f) => Object.fromEntries(['es', 'en', ...Object.keys(LARGOS)].map(c => [c, f(c)])); // arma un texto en todos los idiomas completos
 export const L = (o) => o == null ? '' : typeof o === 'string' ? o : o[cod] || o[cod === 'es' ? 'es' : 'en'] || o.es;
 export const CLAVES = Object.keys(D);

@@ -55,7 +55,7 @@ Recomiendo **5 USD** para abrirlo todo y **4,99** en computador. A 3 USD habría
 1. Un video corto en el que un dios quede en evidencia con su propio mito. Es lo que nadie más tiene.
 2. La lista de deseos de Steam, abierta tres meses antes.
 3. Que el primer combate enganche en un minuto.
-4. Los idiomas: hoy la historia está en dos.
+4. Los idiomas: hoy la historia está en tres.
 
 ## Señales para saber si va bien
 | Señal | Mal | Bien | Muy bien |

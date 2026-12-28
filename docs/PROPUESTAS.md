@@ -3,16 +3,15 @@
 *Ideas recogidas mientras se hacía. Ninguna está empezada. El autor elige.*
 
 ## Las tres que haría primero
-1. **Mitos y diálogos en portugués.** Brasil está al lado, es enorme y ya tiene los menús. Costo: medio.
-2. **Eco:** el juego guarda cómo peleas y arma un rival que pelea como tú. Lo mandas a un amigo como archivo, sin servidor. Costo: medio.
-3. **El reto del día:** la misma crónica para todo el mundo según la fecha. No necesita internet. Costo: bajo.
+1. **Eco:** el juego guarda cómo peleas y arma un rival que pelea como tú. Lo mandas a un amigo como archivo, sin servidor. Costo: medio.
+2. **Parentescos:** diálogo especial cuando pelean padre e hijo o rivales de mito. Costo: bajo.
+3. **Un umbral que recuerda tu final.** Costo: medio.
 
 ## Juego
 | Idea | Costo |
 |---|---|
 | Dúo: dos dioses por lado, con relevo | Alto |
 | Dos personas en la misma Wi‑Fi | Alto |
-| Parentescos: diálogo especial cuando pelean padre e hijo o rivales de mito | Bajo |
 | Juicio: un modo solo de Herejía, sin golpes | Medio |
 | Repetición para guardar el remate como video | Medio |
 | Construir tu templo en El Umbral con los creyentes | Alto |

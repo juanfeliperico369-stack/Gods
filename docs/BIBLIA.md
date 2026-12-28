@@ -1,6 +1,6 @@
 # God Of The Gods · Biblia del juego
 
-*Versión 1.0.1. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
+*Versión 1.2.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
 
 ## 1. En una frase
 Todos los dioses pelean por escribir el próximo universo, y la tribuna decide en quién cree.
@@ -62,6 +62,7 @@ Cada figura rompe una regla del juego. Son catorce:
 | Crónicas | Siete combates con dos velas, reliquias y eventos. Quien perdió contigo puede volver |
 | El Umbral | Mundo sin borde de diez paisajes: altares, cofres, gente que se vuelve creyente y dioses que retar |
 | Versus | Contra la máquina o dos personas en el mismo aparato |
+| Reto del día | Un dios prestado y cinco rivales seguidos. Entre combates vuelve un tercio de la vida. La fecha decide todo, así que es igual para todo el mundo y no necesita internet. No cuenta el espíritu ni la dificultad. La primera ronda completa del día da 60 óbolos. No castiga por faltar |
 | Torneo | Dieciséis figuras |
 | Entrenar | Nueve pasos y práctica libre |
 | Crear un dios | Cuerpo, cabeza, arma, colores, dogma y poderes. Hasta doce |
@@ -83,7 +84,7 @@ Siddhartha y El Carpintero aparecen en la historia y no levantan la mano. Se les
 - Narración por voz del aparato y vibración.
 - **Un solo botón:** el juego elige golpes, poderes y distancia por ti.
 - Desvío más fácil, guardia fija con un toque y velocidad de 0,6 a 1,2.
-- Teclas cambiables, mando, táctil y botones para zurdos. El mando no se puede reasignar todavía.
+- Teclas cambiables, mando, táctil y botones para zurdos. Los botones del mando también se cambian, menos la pausa y la dirección.
 - Dificultad sin castigo: perder no quita nada.
 - La opción de apagar las figuras de religiones que se practican hoy.
 

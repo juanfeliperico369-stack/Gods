@@ -1,4 +1,4 @@
-import { idioma } from './idiomas.js'; import { PESO } from './equilibrio.js';
+import { L, P } from './idiomas.js'; import { PESO } from './equilibrio.js';
 // El elenco. Una línea por figura, campos separados por ~ y español|inglés adentro:
 // id~nombre~panteón~stats(fuerza velocidad defensa espíritu)~dogma~estilo~cuerpo,cabeza,pelo,barba,corona,arma,extras,piel,ropa,metal,acento,brillo,escala
 // ~poder1~poder2~poder3~apocalipsis~título~frase al entrar~acusación (la verdad que se le dice en la Herejía)~la verdad completa, con su fuente
@@ -70,7 +70,6 @@ zurdo~El Zurdo Cárdenas~mo~4342~destino~bravo~m,hum,corto,,,guantes,k,b07a50,2a
 cobre~Máscara de Cobre~mo~4433~engano~trampa~m,luchador,,,,puños,ck,b87a50,c85a2a,e08a3a,1f5a6a,ffb04a,1.02~emb:Tope suicida|Suicide dive~tele:Desde la tercera cuerda|Off the top rope~esc:El público me levanta|The crowd lifts me~Máscara contra eternidad|Mask versus eternity~Luchador|Luchador~Usted apuesta el cielo. Yo apuesto la máscara. Yo arriesgo más.|You bet heaven. I bet my mask. I am risking more.~Ni tu hija te ha visto la cara.|Not even your daughter has seen your face.~Es un personaje de este juego. En la lucha libre perder la máscara es morir en público; los enmascarados repiten, sin decirlo, a los sacerdotes que se volvían el dios al ponerse su cara.|A character of this game. In lucha libre, losing the mask is dying in public; masked wrestlers quietly repeat the priests who became the god by wearing its face.
 nadie~Nadie~va~4445~caos~trampa~d,vacio,,,,,Bcz,14102b,14102b,f4f0ff,3a2f6a,ffffff,1.14~tele:Detrás de ti|Behind you~zona:Oscuridad de cueva|Cave dark~lluvia:¿Y si…?|What if…?~La primera pregunta|The first question~El que puso la mesa|Who Set the Table~¿Quién anda ahí?|Who goes there?~Eres el miedo de la primera persona que miró la noche.|You are the fear of the first person who looked at the night.~Antes de cualquier dios, alguien oyó un ruido en la oscuridad y preguntó quién era. No había nadie. Le puso nombre.|Before any god, someone heard a noise in the dark and asked who it was. There was no one. They gave it a name.
 `;
-const P = (s) => { const [a, b] = s.split('|'); return { es: a, en: b || a }; };
 export const PANTEONES = {
   gr: 'Grecia|Greece', eg: 'Egipto|Egypt', no: 'Norte|Norse', in: 'India|India', me: 'México|Mexica', my: 'Maya|Maya', an: 'Andes|Andes', mu: 'Muisca|Muisca', ja: 'Japón|Japan', ch: 'China|China', yo: 'Yoruba|Yoruba',
   ba: 'Mesopotamia|Mesopotamia', ca: 'Canaán|Canaan', is: 'Israel antiguo|Ancient Israel', cr: 'Cristianismo|Christianity', ce: 'Celtas|Celts', es: 'Eslavos|Slavs', po: 'Polinesia|Polynesia', pe: 'Persia|Persia', bl: 'Bali|Bali', vu: 'Vudú|Vodou',
@@ -90,6 +89,8 @@ export const DIOSES = T.trim().split('\n').map(l => {
 });
 // Nombres que cambian fuera del español
 const EN = { atenea: 'Athena', poseidon: 'Poseidon', sejmet: 'Sekhmet', odin: 'Odin', bachue: 'Bachue', shango: 'Shango', ogun: 'Ogun', oya: 'Oya', yahve: 'Yahweh', miguel: 'Michael', perun: 'Perun', yaga: 'Baba Yaga', samedi: 'Baron Samedi', llorona: 'La Llorona', mohan: 'The Mohan', cobre: 'Copper Mask', zurdo: 'Lefty Cárdenas', nadie: 'Nobody' };
-for (const d of DIOSES) if (EN[d.id]) { const es = d.n; Object.defineProperty(d, 'n', { enumerable: true, configurable: true, get: () => idioma() === 'es' ? es : EN[d.id] }); }
+const PT = { atenea: 'Atena', poseidon: 'Poseidon', ra: 'Rá', anubis: 'Anúbis', sejmet: 'Sekhmet', odin: 'Odin', shango: 'Xangô', eshu: 'Exu', ogun: 'Ogum', oya: 'Oiá', yahve: 'Javé', perun: 'Perun', yaga: 'Baba Yaga', samedi: 'Barão Samedi', coyote: 'Coiote', llorona: 'A Chorona', mohan: 'O Mohán', zurdo: 'O Canhoto Cárdenas', nadie: 'Ninguém' };
+export const nombra = (d, en, pt) => { const o = { es: d.n, en: en || d.n, pt: pt || en || d.n }; Object.defineProperty(d, 'n', { enumerable: true, configurable: true, get: () => L(o) }); };
+for (const d of DIOSES) if (EN[d.id] || PT[d.id]) nombra(d, EN[d.id], PT[d.id] || d.n);
 export const POR_ID = Object.fromEntries(DIOSES.map(d => [d.id, d]));
 export const esFeViva = (d) => FE_VIVA.includes(d.pan) || FE_VIVA_ID.includes(d.id);

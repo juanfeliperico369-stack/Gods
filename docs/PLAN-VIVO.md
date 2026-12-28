@@ -23,7 +23,9 @@
 | Versión de pago sin anuncios | Completado | APK y computador «Completo» |
 | Android, Windows, Mac y Linux | En proceso | Construidos. Sin probar en aparatos reales |
 | iPhone | No completado | Pide una Mac y cuenta de Apple. Mientras tanto se juega en Safari |
-| Once idiomas | En proceso | Menús y combate en 11. Historia y mitos en español e inglés; los demás ven inglés |
+| Once idiomas | En proceso | Menús y combate en 11. Historia y mitos en español, inglés y portugués; los demás ven inglés |
+| Reto del día | Completado | Un dios prestado y cinco rivales, igual para todo el mundo, sin internet |
+| Botones del mando cambiables | Completado | En Ajustes, Controles. Probado con un mando simulado, no con uno real |
 | Accesibilidad e inclusión | Completado | Lista en la biblia, § 9 |
 | Que no vaya lento ni rápido | Completado | Reglas a 60 pasos por segundo, sin importar la pantalla |
 | Página oficial y descargas | En proceso | Lista en `web/`. Falta activar Pages |

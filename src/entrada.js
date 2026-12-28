@@ -4,7 +4,9 @@ export const TECLAS = [
   { arr: 'KeyW', aba: 'KeyS', izq: 'KeyA', der: 'KeyD', L: 'KeyJ', H: 'KeyK', T: 'KeyL', G: 'ShiftLeft', D: 'Space', P1: 'KeyU', P2: 'KeyI', P3: 'KeyO', U: 'KeyF', V: 'KeyR', Q: 'KeyQ' },
   { arr: 'ArrowUp', aba: 'ArrowDown', izq: 'ArrowLeft', der: 'ArrowRight', L: 'Numpad1', H: 'Numpad2', T: 'Numpad3', G: 'Numpad0', D: 'NumpadDecimal', P1: 'Numpad4', P2: 'Numpad5', P3: 'Numpad6', U: 'Numpad7', V: 'Numpad8', Q: 'Numpad9' }
 ];
-const MANDO = { L: 2, H: 3, D: 0, T: 1, G: 5, P1: 4, P2: 6, P3: 7, V: 11, U: 10, Q: 12 };
+export const MANDO = { L: 2, H: 3, D: 0, T: 1, G: 5, P1: 4, P2: 6, P3: 7, V: 11, U: 10, Q: 12 };
+// 9 es la pausa y 13–15 mueven: esos no se cambian. Los mandos de Sony se nombran con sus figuras.
+export const LIBRES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 16, 17]; const XB = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'L3', 'R3', '⬆', '⬇', '⬅', '➡'], PS = ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options', 'L3', 'R3', '⬆', '⬇', '⬅', '➡'];
 export class Entrada {
   constructor(aj) {
     this.aj = aj; this.ab = new Set(); this.nue = new Set(); this.tac = { mx: 0, my: 0, ab: new Set(), nue: new Set() }; this.mAnt = [{}, {}]; this.ultimo = matchMedia('(pointer:coarse)').matches ? 'tactil' : 'teclado'; this.alTocar = () => { };
@@ -13,6 +15,10 @@ export class Entrada {
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && this.ultimo !== 'tactil') { this.ultimo = 'tactil'; this.alTocar(); } });
   }
   mapa(n) { return this.aj.teclas?.[n] || TECLAS[n]; }
+  boton(a) { const b = this.aj.mando?.[a]; return LIBRES.includes(b) ? b : MANDO[a]; }
+  nombreBoton(a) { const b = this.boton(a), g = this.mandos()[0]; return (/054c|sony|dualshock|dualsense|playstation/i.test(g?.id || '') ? PS : XB)[b] || 'M' + b; }
+  // Cómo se llama una acción en lo que la persona está usando
+  nombre(a, n = 0) { return this.ultimo === 'mando' ? this.nombreBoton(a) : nombreTecla(this.mapa(n)[a]); }
   mandos() { return navigator.getGamepads ? [...navigator.getGamepads()].filter(g => g && g.connected) : []; }
   // Lee al jugador n. `solo`: hay un único jugador, así que sirve cualquier mando
   lee(n, solo) {
@@ -21,7 +27,7 @@ export class Entrada {
     for (const a of ACC) { r.ab[a] = this.ab.has(k[a]); r.nue[a] = this.nue.has(k[a]); }
     if (solo) { const f = TECLAS[1]; r.x ||= (this.ab.has(f.der) ? 1 : 0) - (this.ab.has(f.izq) ? 1 : 0); r.y ||= (this.ab.has(f.arr) ? 1 : 0) - (this.ab.has(f.aba) ? 1 : 0); }
     const G = this.mandos(), g = solo ? G[0] : G.length > 1 ? G[n] : n === 1 ? G[0] : null;
-    if (g) { const ant = this.mAnt[n], x = g.axes[0] || 0, y = g.axes[1] || 0; if (Math.hypot(x, y) > .28) { r.x = x; r.y = -y; } for (const [a, b] of [['x', 15], ['x', 14]]) if (g.buttons[b]?.pressed) r[a] = b === 15 ? 1 : -1; if (g.buttons[13]?.pressed) r.y = -1; let algo = 0; for (const a of ACC) { const p = !!g.buttons[MANDO[a]]?.pressed; if (p) { r.ab[a] = true; algo = 1; if (!ant[a]) r.nue[a] = true; } ant[a] = p; } r.pausa = !!g.buttons[9]?.pressed && !ant.pausa; ant.pausa = !!g.buttons[9]?.pressed; if (algo && this.ultimo !== 'mando') { this.ultimo = 'mando'; this.alTocar(); } }
+    if (g) { const ant = this.mAnt[n], x = g.axes[0] || 0, y = g.axes[1] || 0; if (Math.hypot(x, y) > .28) { r.x = x; r.y = -y; } for (const [a, b] of [['x', 15], ['x', 14]]) if (g.buttons[b]?.pressed) r[a] = b === 15 ? 1 : -1; if (g.buttons[13]?.pressed) r.y = -1; let algo = 0; for (const a of ACC) { const p = !!g.buttons[this.boton(a)]?.pressed; if (p) { r.ab[a] = true; algo = 1; if (!ant[a]) r.nue[a] = true; } ant[a] = p; } r.pausa = !!g.buttons[9]?.pressed && !ant.pausa; ant.pausa = !!g.buttons[9]?.pressed; if (algo && this.ultimo !== 'mando') { this.ultimo = 'mando'; this.alTocar(); } }
     if (n === 0) { const t = this.tac; if (Math.hypot(t.mx, t.my) > .1) { r.x = t.mx; r.y = t.my; } for (const a of t.ab) r.ab[a] = true; for (const a of t.nue) r.nue[a] = true; }
     return r;
   }

@@ -1,6 +1,6 @@
 // Lo que no se acaba: dioses olvidados inventados al vuelo y crónicas (una travesía de siete combates con memoria, rencores y reliquias).
 import { azar } from './azar.js'; import { PODERES, DOGMAS } from './combate.js'; import { DIOSES } from '../datos/dioses.js';
-const P = (s) => { const [es, en] = s.split('|'); return { es, en: en || es }; };
+import { P, cada } from '../datos/idiomas.js';
 const SIL = [['ka', 'zu', 'tem', 'or', 'sha', 'ne', 'mur', 'eb', 'ish', 'tal', 'un', 'ga'], ['yel', 'dra', 'vo', 'mir', 'os', 'lan', 'thu', 'ek', 'ri', 'sven', 'al', 'go'], ['xo', 'tli', 'cua', 'nim', 'pa', 'chu', 'ix', 'mal', 'que', 'ya', 'toc', 'hua'], ['lo', 'fa', 'mbe', 'ka', 'ny', 'aru', 'zi', 'oko', 'da', 'wen', 'su', 'ye']];
 // dominio: lo que cuidaba · el poder que le toca · la acusación que duele · el mito
 const DOM = [
@@ -23,12 +23,13 @@ const POD = { proy: 'Carta de fuego|Fire letter', rayo: 'Sombra al mediodía|Sha
 export const NOMBRE_PODER = POD;
 export const PARTES = { cuerpo: ['m', 'f', 'd', 'g', 't', 's'], cabeza: ['hum', 'halcon', 'chacal', 'set', 'leon', 'serp', 'murci', 'coyote', 'craneo', 'mono', 'mascara', 'luchador', 'pulpo', 'moneda', 'maquina', 'vacio'], pelo: ['', 'corto', 'largo', 'melena', 'mono', 'trenzas', 'puas', 'serpientes', 'fuego'], barba: ['', 'b', 'larga'], corona: ['', 'laurel', 'corona', 'casco', 'casco2', 'nemes', 'disco', 'cuernos', 'astas', 'plumas', 'halo', 'luna', 'sombrero', 'tocado', 'kabuto', 'oso', 'velo'], arma: ['', 'puños', 'guantes', 'garras', 'espada', 'daga', 'machete', 'khopesh', 'lanza', 'tridente', 'martillo', 'hacha', 'hacha2', 'maza', 'maza2', 'baston', 'vajra', 'rayo', 'guadana', 'arco', 'anzuelo', 'bolsa'], extra: ['h', 'k', 'c', 'r', 'e', 'a', 'A', 't', 'B', 'z'] };
 export const COLORES = { piel: ['f0c8a4', 'd9a07a', 'b9794a', '8a5a3a', '5a3826', '3a2620', '8fb07a', '7f9fd0', '2b2638', 'e8e0cc', 'a03a2a', '4a8fc0', 'c0a0d8', 'c8d0dc'], ropa: ['f4f1ff', 'c4202a', '3a3fc4', '2a7a4a', 'e08a2a', '5b2a86', '1a1a2a', '14a0a0', 'e8488a', '7a5a3a'], metal: ['f2b632', 'b8c0d0', 'b98236', '5a5a78', 'e8e0cc', '2ac0a0', 'c0304a'], brillo: ['8fd8ff', 'ffd84a', 'ff4a3a', '6affb0', 'd07aff', 'ffffff', 'ff8ac8', 'ff9a3a'] };
+const INV = P('(Dios inventado por el juego)|(A god invented by the game)');
 export function dioOlvidado(semilla) {
   const r = azar('dios' + semilla), sil = r.de(SIL); let n = r.de(sil) + r.de(sil) + (r() < .5 ? r.de(sil) : ''); n = n[0].toUpperCase() + n.slice(1); const D = r.de(DOM), p1 = D[1], otros = r.baraja(PODERES.filter(p => p !== p1)), T = r.de(TIT);
   const s = [2, 2, 2, 2]; for (let k = 0; k < 8; k++) { const i = r.ent(4); if (s[i] < 5) s[i]++; }
   const cab = r() < .45 ? 'hum' : r.de(PARTES.cabeza), hum = cab === 'hum'; let ex = ''; for (const x of PARTES.extra) if (r() < .2) ex += x;
   return { id: 'fo' + semilla, n, pan: 'fo', s, dog: r.de(DOGMAS), est: r.de(['bravo', 'muro', 'brujo', 'trampa']), gen: 1, look: { cuerpo: r.de(PARTES.cuerpo), cabeza: cab, pelo: hum ? r.de(PARTES.pelo) : '', barba: hum && r() < .35 ? r.de(['b', 'larga']) : '', corona: r.de(PARTES.corona), arma: r.de(PARTES.arma), ex, piel: r.de(COLORES.piel), ropa: r.de(COLORES.ropa), metal: r.de(COLORES.metal), acento: r.de(COLORES.ropa), brillo: r.de(COLORES.brillo), esc: r.entre(.92, 1.14), colPelo: r.de(['1c1426', '5a3a20', 'd8d4e4', 'a8462a']) },
-    p: [p1, otros[0], otros[1]].map(t => ({ t, n: POD[t] })), ult: { es: 'Que me recuerden', en: 'Remember me' }, tit: { es: T.es + ' ' + D[0].es, en: T.en + ' ' + D[0].en }, frase: r.de(FRA), dato: D[2], verdad: { es: D[3].es + ' (Dios inventado por el juego)', en: D[3].en + ' (A god invented by the game)' } };
+    p: [p1, otros[0], otros[1]].map(t => ({ t, n: POD[t] })), ult: P('Que me recuerden|Remember me'), tit: cada(c => (T[c] || T.en) + ' ' + (D[0][c] || D[0].en)), frase: r.de(FRA), dato: D[2], verdad: cada(c => (D[3][c] || D[3].en) + ' ' + (INV[c] || INV.en)) };
 }
 // ---------- Reliquias: cambian tu combate mientras dure la crónica ----------
 export const RELIQUIAS = [
@@ -53,7 +54,7 @@ const EV = [
   ['Una máquina vende milagros. Pide una moneda y un secreto.|A machine sells miracles. It takes a coin and a secret.', ['Echar la moneda|Insert the coin', { es: 90 }, 'Salió un papelito: «No era la moneda».|Out came a slip of paper: “It was not the coin.”'], ['Contar el secreto|Tell the secret', { vida: 1.08, ganaFe: 1.08 }, 'La máquina se apagó un rato, por respeto.|The machine switched off for a while, out of respect.']],
   ['Encuentras tu propio nombre escrito en una tumba. La fecha es de mañana.|You find your own name on a grave. The date is tomorrow.', ['Corregir la ortografía|Fix the spelling', { dano: 1.06, ganaEs: 1.06 }, 'Era de otra persona con mejor letra.|It belonged to someone with better handwriting.'], ['Dejar flores|Leave flowers', { res: .92 }, 'Al otro día la fecha volvió a decir mañana.|The next day the date once again said tomorrow.']]
 ].map(([t, ...o]) => ({ t: P(t), o: o.map(([a, m, x]) => ({ a: P(a), m, x: P(x) })) }));
-const pon = (t, v) => { const f = (s, l) => s.replace(/\{(\w)\}/g, (_, k) => typeof v[k] === 'string' ? v[k] : v[k][l]); return { es: cap(f(t.es, 'es')), en: cap(f(t.en, 'en')) }; }, cap = s => s[0].toUpperCase() + s.slice(1);
+const pon = (t, v) => { const f = (s, l) => s.replace(/\{(\w)\}/g, (_, k) => typeof v[k] === 'string' ? v[k] : v[k][l]); return cada(c => cap(f(t[c] || t.en, t[c] ? c : 'en'))); }, cap = s => s[0].toUpperCase() + s.slice(1);
 export function nuevaCronica(semilla, vuelta, campeon, memoria = [], filtro = () => true) {
   const r = azar('cronica' + semilla + '/' + vuelta), T = r.baraja(DIOSES.filter(d => d.id !== campeon.id && d.id !== 'nadie' && d.pan !== 'mo' && filtro(d))), viejo = memoria.map(id => T.find(d => d.id === id)).find(Boolean), a = viejo || T[0], b = T.find(d => d !== a), o = r.de(OBJ), [m, x] = r.de(MOT);
   // El rencor manda: si ya venciste a alguien en otra crónica, esa figura vuelve y es parte de la disputa

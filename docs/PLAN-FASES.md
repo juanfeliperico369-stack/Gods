@@ -11,7 +11,7 @@
 | 4 | Segundo desarrollo y estabilizar | Completado | Tiendas, Android, computador, página |
 | 5 | Errores | En proceso | Cero errores en las pruebas. Falta jugarlo en aparatos reales |
 | 6 | Tercer desarrollo | Pendiente | Lo que elija el autor de `PROPUESTAS.md` |
-| 7 | Detalles | Pendiente | Mitos y diálogos en los otros nueve idiomas, voces, más gestos por figura |
+| 7 | Detalles | Pendiente | Mitos y diálogos en los otros ocho idiomas, voces, más gestos por figura |
 | 8 | Optimización | En proceso | Medido en este equipo. Falta un celular de gama baja |
 | 9 | Reimaginar | Pendiente | Después de que jueguen veinte personas: qué quitar y qué exagerar |
 | 10 | Estabilizar y auditar | Pendiente | `PROMPT-AUDITORIA.md`, mudanza a privado y lanzamiento |
@@ -21,7 +21,7 @@
 |---|---|---|
 | 1.0.1 | Equilibrio entre figuras. **Hecha** | — |
 | 1.1 | Lo que el autor corrija al jugar, y arreglos de celular y computador reales | El autor juega y dice |
-| 1.2 | Mitos, historia y diálogos en portugués; botones del mando cambiables; el reto del día | Nadie |
+| 1.2.0 | Mitos, historia y diálogos en portugués; botones del mando cambiables; el reto del día. **Hecha** | — |
 | 1.3 | Diálogos especiales entre parientes y enemigos de mito, y El Umbral que cambia según tu final | Nadie |
 | 1.4 | Eco: un rival que pelea como tú y se manda como archivo | Nadie |
 | 1.5 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |

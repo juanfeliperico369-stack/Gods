@@ -9,8 +9,8 @@ Lee primero `docs/RELEVO.md` y `docs/BIBLIA.md`.
 ## Mapa
 | Dónde | Qué |
 |---|---|
-| `src/nucleo/` | Reglas puras a 60 pasos por segundo: `combate`, `ia`, `cronica`, `progreso`, `azar`. Sin pantalla y sin `Math.random` |
-| `src/datos/` | `dioses` (una línea por figura), `historia`, `textos` (es/en), `idiomas` (menús en 11) |
+| `src/nucleo/` | Reglas puras a 60 pasos por segundo: `combate`, `ia`, `cronica`, `progreso`, `dia`, `azar`. Sin pantalla y sin `Math.random` |
+| `src/datos/` | `dioses` (una línea por figura), `historia`, `textos` (es/en), `pt` (portugués, por huella), `idiomas` (menús en 11) |
 | `src/vista/` | Dibujo con Three.js: tinta, cuerpo, poses, figura, arena, efectos, escena |
 | `src/pelea.js` | Une combate y vista. `src/mundo.js`: El Umbral. `src/ui.js`: pantallas. `src/main.js`: arranque |
 | `src/tienda.js` + `android/play/` | Compras y anuncios. Solo existen si está el puente de Play |
@@ -19,7 +19,7 @@ Lee primero `docs/RELEVO.md` y `docs/BIBLIA.md`.
 ## Reglas
 1. Un solo HTML sin internet. Nada de librerías nuevas sin una razón fuerte.
 2. No romper `gotg.v1`: los campos nuevos van con valor inicial en `nueva()` y `completa()` rellena.
-3. Todo texto pasa por `t()`, `TX` o `P('es|en')`. En los once idiomas si es de menú.
+3. Todo texto pasa por `t()`, `TX` o `P('es|en')`. En los once idiomas si es de menú. Después, `node tools/traducir.mjs pt` dice qué falta en portugués.
 4. Todo texto que escriba quien juega se escapa con `X()`.
 5. Todo se consigue jugando. Ninguna compra da ventaja.
 6. Funciona con teclado, táctil y mando, en 412 × 860 y con «quitar movimiento».

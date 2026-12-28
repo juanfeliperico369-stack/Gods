@@ -1,6 +1,6 @@
 # Relevo · God Of The Gods
 
-*28 de diciembre de 2026 · versión 1.0.1 · rama `claude/upbeat-bell-dh083d`.*
+*28 de diciembre de 2026 · versión 1.2.0 · rama `claude/upbeat-bell-dh083d`.*
 
 ## Prompt maestro
 Copia desde aquí en la IA que siga:
@@ -29,8 +29,8 @@ Copia desde aquí en la IA que siga:
 ## Lo que sigue
 1. Lo que el autor diga después de jugar.
 2. Probar en aparatos reales: celular modesto, Windows y Mac.
-3. Mitos, diálogos e historia en portugués.
-4. Reasignar los botones del mando.
+3. Que alguien de Brasil lea la historia y los mitos (`src/datos/pt.js`).
+4. La versión 1.3: diálogos entre parientes y enemigos de mito, y El Umbral que cambia según tu final.
 5. Los códigos reales de anuncios cuando el autor tenga cuenta.
 6. La auditoría: `PROMPT-AUDITORIA.md`.
 
@@ -45,6 +45,7 @@ Copia desde aquí en la IA que siga:
 | Página completa | `node tools/sitio.mjs` |
 | Todo en un HTML | `node tools/todo.mjs` |
 | APK · Play · computador | `tools/apk.sh` · `tools/aab.sh` · `tools/escritorio.sh` |
+| Textos que faltan en un idioma | `node tools/traducir.mjs pt` |
 | Equilibrio entre figuras (1 minuto) | `node tools/equilibrio.mjs` |
 | Ganancias · Imágenes | `node tools/ganancias.mjs` · `node tools/capturas.cjs es` |
 
@@ -54,5 +55,7 @@ Las construcciones de Android piden la llave por variables de entorno. La tiene 
 - El combate (`src/nucleo/`) no sabe nada de la pantalla. Si metes ahí algo visual, la simulación deja de servir.
 - El azar sale siempre de `azar.js`. `Math.random` en el núcleo rompe la repetición.
 - `docs/HISTORIA.md` y `docs/PANTEON.md` se generan: edita `src/datos/`.
+- Las traducciones largas se buscan por la huella del texto en español. Si cambias una coma del español, la prueba falla hasta que traduzcas de nuevo.
+- El reto del día sale de la lista de figuras: si agregas una, cambia el de ese día. Publica las figuras nuevas sabiendo eso.
 - `descargas/` guarda la APK y los programas de la versión publicada. Al cambiar el juego hay que volver a construirlos.
 - Después de `tools/aab.sh` queda `android/play/build/`: no se sube.

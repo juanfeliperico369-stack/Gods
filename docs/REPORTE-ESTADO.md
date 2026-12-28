@@ -1,6 +1,6 @@
 # Cómo está el proyecto hoy
 
-*28 de diciembre de 2026 · versión 1.0.1.*
+*28 de diciembre de 2026 · versión 1.2.0.*
 
 ## En corto
 El juego está completo y se puede jugar de principio a fin. **No está listo para vender:** nadie lo ha jugado todavía fuera de este equipo, y faltan decisiones y cuentas que solo puede abrir el autor.
@@ -10,9 +10,11 @@ El juego está completo y se puede jugar de principio a fin. **No está listo pa
 |---|---|
 | 8.580 combates entre las 66 figuras | Ninguno se queda pegado. Duran 42 segundos en promedio |
 | Equilibrio | Todas ganan entre el 40 % (Rangda) y el 60 % (Atenea) de sus combates |
-| Conexiones: 100 combates, 120 textos en 11 idiomas | Todo existe y se encuentra |
-| 15 pantallas en un celular simulado de 412 × 860 | Nada se sale ni hay botones pequeños |
-| Cálculo por cuadro | 0,03 milésimas de segundo |
+| Conexiones: 100 combates, 124 textos de menú en 11 idiomas, 1.165 textos largos en tres | Todo existe y se encuentra |
+| 17 pantallas en un celular simulado de 412 × 860 | Nada se sale ni hay botones pequeños |
+| Cálculo por cuadro | 0,04 milésimas de segundo |
+| Reto del día | 800 fechas revisadas: igual para todos y sin repetir figura. Una ronda completa jugada en portugués |
+| Botones del mando | Cambio probado con un mando simulado |
 | APK | Construida y firma válida |
 | Paquete de Google Play | Construido, con anuncios de prueba |
 
@@ -20,7 +22,8 @@ El juego está completo y se puede jugar de principio a fin. **No está listo pa
 - **En un celular real:** velocidad, calor, sonido y toque. La medida de velocidad es de las reglas, no del dibujo.
 - **En Windows y Mac:** los programas se construyeron desde Linux y no se han abierto.
 - **Compras y anuncios:** necesitan la cuenta de Play.
-- **Los idiomas:** ninguna persona nativa los leyó.
+- **Los idiomas:** ninguna persona nativa los leyó, y el portugués trae ahora toda la historia.
+- **Un mando de verdad.**
 - **Las fuentes de los mitos:** las reunió una IA. Hay que cotejarlas.
 - **Accesibilidad:** ninguna persona con discapacidad la ha probado.
 

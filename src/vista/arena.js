@@ -1,6 +1,6 @@
 // Once lugares hechos con piezas simples y mucha tinta. El público no es adorno: cada creyente se pinta del color del dios que va ganando la fe.
 import * as THREE from 'three';
-import { materialMundo, TRAMA, G } from './tinta.js'; import { azar } from '../nucleo/azar.js'; import { bola, cono, cil, caja, aro } from './cuerpo.js';
+import { P } from '../datos/idiomas.js'; import { materialMundo, TRAMA, G } from './tinta.js'; import { azar } from '../nucleo/azar.js'; import { bola, cono, cil, caja, aro } from './cuerpo.js';
 // cielo: arriba, medio, abajo · suelo claro/oscuro · piedra · acento · luz
 export const LUGARES = {
   olimpo: { n: 'La Mesa Vacía|The Empty Table', c: ['2b3aa8', 'f2a65a', 'ffe3b0'], s: ['e4dcf0', 'b8a8d8'], p: 'efe8ff', a: 'f2b632', niebla: 'd8a88a', sombra: '3a2a8a', esc: [0, 2, 4, 5, 7, 9, 11], tipo: 'columnas' },
@@ -15,7 +15,7 @@ export const LUGARES = {
   mercado: { n: 'El Mercado de lo Nuevo|The Market of the New', c: ['14103a', '6a1a8a', 'ff4a8a'], s: ['4a4a7a', '2a2a5a'], p: '3a3a6a', a: '3af0e0', niebla: '5a2a8a', sombra: '14103a', esc: [0, 2, 3, 6, 7, 10], tipo: 'ciudad' },
   fuego: { n: 'La Primera Fogata|The First Fire', c: ['05040e', '0e0a24', '2a1a3a'], s: ['4a3a5a', '2a2038'], p: '3a2a4a', a: 'ff9a3a', niebla: '0e0a20', sombra: '08061a', esc: [0, 1, 3, 6, 7, 10], tipo: 'fogata' }
 };
-for (const k in LUGARES) { const [es, en] = LUGARES[k].n.split('|'); LUGARES[k].n = { es, en }; LUGARES[k].id = k; }
+for (const k in LUGARES) { LUGARES[k].n = P(LUGARES[k].n); LUGARES[k].id = k; }
 class Piezas {
   constructor() { this.p = []; this.n = []; this.c = []; this.b = []; this.i = []; this.k = new THREE.Color(); }
   pon(g, p, s, r, color, br = 0) {
