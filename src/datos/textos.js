@@ -1,6 +1,7 @@
 // Nombres y explicaciones cortas de las reglas, en español e inglés.
 import { P } from './idiomas.js';
 export const TX = {
+  conocen: P("Se conocen desde antes: +25 % de experiencia|They go way back: +25% experience"), lazos: P("Cuentas viejas|Old scores"), lazoNo: P("Hazlos pelear para oír qué se dicen.|Make them fight to hear what they say."),
   verdad: P('{n}: su verdadera cara|{n}: the true face'), destino: P('El destino le debe una|Fate owes them one'), ko: P('Se quedó sin fe|Out of faith'), paz: P('La quietud ganó|Stillness wins'), ira: P('La ira ganó|Anger wins'),
   lema: P('Todos los dioses. Una mesa vacía. El fin de los tiempos lo escribe quien gane.|Every god. One empty table. Whoever wins writes the end of time.'),
   seguirH: P('Sigue: {n}|Next: {n}'), inmortal: P('Solo por hoy|Just for today'),

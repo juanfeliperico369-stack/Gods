@@ -76,7 +76,7 @@ export class Luz {
     // Etalonaje: ganancia, sombras, y (exposición, saturación, contraste, fuerza)
     G.uGan.value.setRGB(1 + tar * .05, 1, 1 - tar * .04 + (1 - dia) * .05); G.uSub.value.copy(G.uSombra.value).multiplyScalar(.045); G.uGra.value.set((this.L.exp || 1) - (1 - dia) * .02, this.act.sat, 1.2, 1);
   }
-  paso(dt) { if (!this.L) return; if (this.ciclo && !this.L.noche) { this.hora = (this.hora + dt * this.vel) % 1; } const k = Math.min(1, dt * 1.2); for (const n in this.q) this.cn[n].lerp(this.q[n], k); for (const n in this.meta) this.act[n] += (this.meta[n] - this.act[n]) * k; this.tinta(); this.luzca(); if (this.nivel > 0 && dt > 0) this.nubes(dt); }
+  paso(dt) { if (!this.L) return; if (this.ciclo && !this.L.noche && !this.L.fijo) { this.hora = (this.hora + dt * this.vel) % 1; } const k = Math.min(1, dt * 1.2); for (const n in this.q) this.cn[n].lerp(this.q[n], k); for (const n in this.meta) this.act[n] += (this.meta[n] - this.act[n]) * k; this.tinta(); this.luzca(); if (this.nivel > 0 && dt > 0) this.nubes(dt); }
   sombra(e, x, z, r) {
     if (!this.rs) return; const c = this.cs, u = r * 2 / this.rs.width; c.left = c.bottom = -r; c.right = c.top = r; c.updateProjectionMatrix(); x = Math.round(x / u / 8) * u * 8; z = Math.round(z / u / 8) * u * 8; c.position.copy(G.uLuz.value).multiplyScalar(34).add(this.v.set(x, 0, z)); c.lookAt(x, 0, z); c.updateMatrixWorld();
     e.overrideMaterial = this.mS; this.r.setRenderTarget(this.rs); this.r.clear(); this.r.render(e, c); e.overrideMaterial = null; G.uSomM.value.multiplyMatrices(this.B, c.projectionMatrix).multiply(c.matrixWorldInverse); G.uSomR.value = 1 / this.rs.width;

@@ -36,3 +36,7 @@ Lee primero `docs/RELEVO.md` y `docs/BIBLIA.md`.
 
 ## Tono
 Seco, cercano, con humor negro. Se ríe del dios, nunca de quien reza. Español de Colombia sin caricatura.
+
+## Lazos y mundos del Umbral
+- `src/datos/lazos.js`: una línea por pareja que se conoce de su mito. `src/datos/umbral.js`: los mundos según el final, sus voces y su reparto de hallazgos.
+- Todo texto nuevo pide portugués (`node tools/traducir.mjs pt`) y `tests/conexiones.mjs` lo revisa.

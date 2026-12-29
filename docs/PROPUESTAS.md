@@ -20,7 +20,6 @@
 Wayuu, mapuche, guaraní, inuit con más figuras, aborigen australiana, filipina, vietnamita, armenia, vasca, zulú, akan y etíope. **Regla:** ninguna entra sin dos fuentes y, si se practica hoy, sin hablar con alguien de esa comunidad.
 
 ## Mundo
-- Que El Umbral cambie según el final que elegiste.
 - Un cementerio con los dioses olvidados que venciste.
 - Misiones cortas de la gente, no solo encuentros.
 

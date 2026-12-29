@@ -25,6 +25,8 @@
 | Android, Windows, Mac y Linux | En proceso | Construidos. Sin probar en aparatos reales |
 | iPhone | No completado | Pide una Mac y cuenta de Apple. Mientras tanto se juega en Safari |
 | Once idiomas | En proceso | Menús y combate en 11. Historia y mitos en español, inglés y portugués; los demás ven inglés |
+| Diálogos entre parientes y enemigos de mito | Completado | 45 parejas en `src/datos/lazos.js`. Las palabras son inventadas; el motivo sale del mito |
+| El Umbral cambia según tu final | Completado | Cinco mundos en `src/datos/umbral.js`; se cambian en la mesa de la llegada |
 | Reto del día | Completado | Un dios prestado y cinco rivales, igual para todo el mundo, sin internet |
 | Botones del mando cambiables | Completado | En Ajustes, Controles. Probado con un mando simulado, no con uno real |
 | Accesibilidad e inclusión | Completado | Lista en la biblia, § 9 |
