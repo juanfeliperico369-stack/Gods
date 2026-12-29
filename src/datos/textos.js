@@ -1,6 +1,32 @@
 // Nombres y explicaciones cortas de las reglas, en español e inglés.
 import { P } from './idiomas.js';
 export const TX = {
+  // Favores, templo y Juicio
+  apago2: P("Se apagó. No pasa nada: en la fogata hay más.|It went out. No harm done: there is more at the campfire."),
+  atrapa: P("¡La tienes!|Got it!"),
+  ayudar: P("Ayudar|Help"),
+  entregar: P("Entregar|Deliver"),
+  dejarf: P("Dejar el favor|Drop the favour"),
+  yace: P("Aquí descansa {n}. Lo estás leyendo, así que todavía no se olvida del todo.|Here rests {n}. You are reading this, so it is not entirely forgotten yet."),
+  tem_x: P("La gente que te sigue quiere levantarte algo. Tú pones los óbolos y ellos el lomo.|The people who follow you want to build you something. You bring the obols, they bring their backs."),
+  tem_ya: P("No cabe una piedra más. La gente entra a la hora que quiere y nadie cobra.|Not one more stone will fit. People come in whenever they like and no one charges."),
+  tem_sig: P("Sigue: {o}|Next: {o}"),
+  tem_pide: P("Pide {c} creyentes y {ob} óbolos. Tienes {a} y {b}.|Needs {c} believers and {ob} obols. You have {a} and {b}."),
+  tem_lev: P("Levantar|Build"),
+  tem_lim: P("Recoger la limosna: {n}|Collect the alms: {n}"),
+  tem_est: P("Manera de construir|Way of building"),
+  tem_obra: P("Obra {a} de 7|Stage {a} of 7"),
+  s_jui: P("Tres acusaciones, una verdad|Three accusations, one truth"),
+  jui_x: P("Aquí nadie pega. Quince casos y tres velas: escoge lo que el mito sí cuenta. Cada acierto suma y abre su verdad.|No one hits anyone here. Fifteen cases and three candles: pick what the myth really tells. Every right answer counts and unlocks its truth."),
+  jui_mej: P("Tu mejor juicio: {n} de 15|Your best trial: {n} of 15"),
+  jui_que: P("¿Qué hizo {n}?|What did {n} do?"),
+  jui_quien: P("¿A quién le dirías esto?|Who would you say this to?"),
+  jui_caso: P("Caso {a} de 15 · Velas: {v}|Case {a} of 15 · Candles: {v}"),
+  jui_si: P("Culpable|Guilty"),
+  jui_no: P("Mentira|A lie"),
+  jui_era: P("Era {n}.|It was {n}."),
+  jui_fin: P("{n} de 15 acusaciones ciertas|{n} of 15 accusations proven"),
+  obras: [P("La base y el altar|The base and the altar"), P("Lo que sostiene|What holds it up"), P("El techo|The roof"), P("Estandartes y escalera|Banners and steps"), P("Tu estatua|Your statue"), P("Dos torres|Two towers"), P("La corona|The crown")], estilos: [P("Columnas|Columns"), P("Escalones|Steps"), P("Pagoda|Pagoda"), P("Piedras en círculo|Stone circle")],
   // El Eco
   tueco: P("Tu eco|Your echo"),
   ecox: P("Te mira pelear y aprende tus mañas: cuándo pegas, cuándo te cubres, cuándo sales corriendo. Después pelea como tú.|It watches you fight and learns your habits: when you hit, when you block, when you run. Then it fights like you."),

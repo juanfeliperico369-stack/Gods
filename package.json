@@ -7,7 +7,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "construir": "node tools/construir.mjs",
-    "prueba": "node tests/conexiones.mjs && node tests/eco.mjs && node tests/simular.mjs 2"
+    "prueba": "node tests/conexiones.mjs && node tests/eco.mjs && node tests/mundo.mjs && node tests/simular.mjs 2"
   },
   "devDependencies": {
     "esbuild": "0.25.0",
