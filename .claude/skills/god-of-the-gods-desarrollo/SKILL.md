@@ -40,3 +40,7 @@ Seco, cercano, con humor negro. Se ríe del dios, nunca de quien reza. Español 
 ## Lazos y mundos del Umbral
 - `src/datos/lazos.js`: una línea por pareja que se conoce de su mito. `src/datos/umbral.js`: los mundos según el final, sus voces y su reparto de hallazgos.
 - Todo texto nuevo pide portugués (`node tools/traducir.mjs pt`) y `tests/conexiones.mjs` lo revisa.
+
+## Eco
+- `src/nucleo/eco.js`: `Ojo` cuenta lo que hace la persona, `Eco` pelea con esas cuentas, `escribeEco` y `leeEco` lo mandan y reciben. Todo lo que llega de afuera pasa por `limpiaEco`.
+- Prueba: `node tests/eco.mjs`.

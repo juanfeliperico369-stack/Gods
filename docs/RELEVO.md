@@ -1,6 +1,6 @@
 # Relevo · God Of The Gods
 
-*29 de diciembre de 2026 · versión 1.4.0 · rama `claude/upbeat-bell-dh083d`.*
+*29 de diciembre de 2026 · versión 1.5.0 · rama `claude/upbeat-bell-dh083d`.*
 
 ## Prompt maestro
 Copia desde aquí en la IA que siga:
@@ -30,9 +30,8 @@ Copia desde aquí en la IA que siga:
 1. Lo que el autor diga después de jugar.
 2. Probar en aparatos reales: celular modesto, Windows y Mac. Lo primero, si la calidad automática deja el juego fluido con el dibujo nuevo.
 3. Que alguien de Brasil lea la historia y los mitos (`src/datos/pt.js`).
-4. La versión 1.5: Eco, un rival que pelea como tú y se manda como archivo.
-5. Los códigos reales de anuncios cuando el autor tenga cuenta.
-6. La auditoría: `PROMPT-AUDITORIA.md`.
+4. La versión 1.6: compras y códigos reales de anuncios, cuando el autor tenga cuenta.
+5. La auditoría: `PROMPT-AUDITORIA.md`.
 
 ## Comandos
 | Para | Comando |
@@ -40,6 +39,7 @@ Copia desde aquí en la IA que siga:
 | Preparar | `npm ci` |
 | Construir | `npm run construir` |
 | Prueba corta (20 segundos) | `npm run prueba` |
+| Solo el Eco (3 segundos) | `node tests/eco.mjs` |
 | Prueba en navegador (1 minuto) | `node tests/navegador.cjs` |
 | Historia y panteón en documento | `node tools/libro.mjs` |
 | Página completa | `node tools/sitio.mjs` |
@@ -52,6 +52,8 @@ Copia desde aquí en la IA que siga:
 Las construcciones de Android piden la llave por variables de entorno. La tiene el autor.
 
 ## Trampas conocidas
+- El Eco guarda cuentas, no teclas. Si cambias el número de situaciones o acciones en `eco.js`, los ecos viejos dejan de servir: sube el `GOTG1` del texto.
+- La cabeza del rival cambia el equilibrio: después de tocar `ia.js`, corre `node tools/equilibrio.mjs`.
 - Un lazo nuevo va en `src/datos/lazos.js` (`a b~dice a~dice b~remata a~remata b`) y pide su portugués. La prueba revisa que las dos figuras existan.
 - El dibujo tiene una sola regla de arte (`ARTE.md`, «La luz»): los efectos entran a la tinta, no van encima. Todo material termina en `salida(c)`; si escribes el color directo, se salta el revelado ACES.
 - En el nivel 0 no hay lente: `uDirecto` y `uFino` lo dicen. Cualquier efecto caro va detrás de `uFino`.

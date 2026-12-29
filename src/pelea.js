@@ -1,5 +1,5 @@
 // Un combate de principio a fin: une núcleo, vista, sonido, marcador, controles y la Herejía.
-import { Combate, COSTO, FE_VERDAD, ESMAX, NADA } from './nucleo/combate.js'; import { Mente } from './nucleo/ia.js'; import { azar } from './nucleo/azar.js';
+import { Eco, Ojo } from './nucleo/eco.js'; import { Combate, COSTO, FE_VERDAD, ESMAX, NADA } from './nucleo/combate.js'; import { Mente } from './nucleo/ia.js'; import { azar } from './nucleo/azar.js';
 import { DIOSES } from './datos/dioses.js'; import { t, L } from './datos/idiomas.js'; import { suena, musica, emocion, vibra } from './audio.js'; import { nombreTecla } from './entrada.js'; import { $, el, esc as X } from './dom.js';
 const ONO = { golpe: ['¡ZAS!', '¡PAF!', '¡TOC!', '¡PUM!'], fuerte: ['¡KRAK!', '¡BOOM!', '¡CRUNCH!', '¡TRAZ!'], muro: ['¡CATAPLÁN!'], rompe: ['¡KRRSH!'], desvio: ['¡TIN!'], agarra: ['¡JUM!'] };
 export const CD = { clar: c => c[0] === '#' ? c : '#' + c };
@@ -11,7 +11,7 @@ export class Pelea {
     if (J.p.aj.desvioFacil) mA.ven = 15; const q = !!o.b.quieto;
     this.c = new Combate(o.a, B, { semilla: o.semilla || Date.now() % 1e6, modA: mA, modB: mB, tiempo: o.entrena ? 0 : k === 't' ? 60 : o.tiempo ?? 99, quietud: q ? 1800 : 0 }); if (o.vida0) this.c.f[0].hp = Math.max(1, this.c.f[0].hpMax * o.vida0);
     if (k === 'v') { const f = this.c.f[1]; f.verdad = 1e6; f.verdadUsada = 1; } if (k === 'c') this.c.fe = 28; else if (o.fe) this.c.fe = 50 + o.fe;
-    this.quieto = q; this.ia = [o.demo ? new Mente(0, .6, o.a.est) : null, o.dos || q || o.entrena ? null : new Mente(1, o.nivel ?? .4, B.est)]; this.iaH = !o.dos && !q && !o.entrena && (o.nivel ?? 0) > .45 ? 600 + Math.random() * 900 : 0;
+    this.quieto = q; this.ia = [o.demo ? new Mente(0, .6, o.a.est) : null, o.dos || q || o.entrena ? null : o.eco ? new Eco(1, o.eco, B.est) : new Mente(1, o.nivel ?? .4, B.est)]; this.ojo = o.dos || q || o.entrena || o.demo ? null : new Ojo(0); this.iaH = !o.dos && !q && !o.entrena && (o.nivel ?? 0) > .45 ? 600 + Math.random() * 900 : 0;
     E.lugar(o.lugar); this.F = E.figuras([[o.a, o.vesA], [B, o.vesB]]); this.col = [o.vesA?.piel?.brillo || o.a.look.brillo, o.vesB?.piel?.brillo || B.look.brillo].map(CD.clar); if (this.col[0] === this.col[1]) this.col[1] = '#ffffff';
     const pc = J.p.aj.dalton ? ['#ffb000', '#3a7bff'] : ['#f6b91f', '#4a50e0']; E.arena.publico.cA.value.set(pc[0]); E.arena.publico.cB.value.set(pc[1]); E.fx.limpia(); E.ang = 0; E.cine = { f: this.c.f[1], a0: -.5, g: .35, r: 3, y: .55, t: 0, dur: .85 };
     this.acum = 0; this.lenta = 0; this.bulla = 0; this.res = null; this.t = 0; this.v = [1, 1]; this.her = null; this.mus = .35; musica(E.arena.L, .35); J.en.enJuego = true; this.marcador(); this.fila = [];
@@ -45,10 +45,10 @@ export class Pelea {
       if (this.quieto && !c.fin && !c.listo) { const n = c.t, cad = n < 700 ? 64 : 44; if (n % cad === 0) { const a = c.f[0]; for (let k = 0; k < (n > 1000 ? 2 : 1); k++) c.cosas.push({ i: 1, k: 'rayo', t: 0, x: a.x + (k ? (Math.random() - .5) * 5 : a.vx * 14), z: a.z + (k ? (Math.random() - .5) * 5 : a.vz * 14), d: 15, r: 1.3, en: 40, vida: 54 }); } }
       if (this.o.entrena && !c.fin) { const b = c.f[1]; if (b.st === 'idle' && b.hp < b.hpMax) b.hp = Math.min(b.hpMax, b.hp + 1.5); c.f[0].hp = Math.min(c.f[0].hpMax, c.f[0].hp + .4); if (b.hp < 30) b.hp = 60; }
       if (this.iaH && !c.fin && c.t > this.iaH) { this.iaH = 0; if (c.puedeHerejia(1) && this.o.a.dato) { const ok = Math.random() < .5; c.herejia(1, ok); this.avisa(this.o.b.n + ': «' + L(ok ? this.o.a.dato : DIOSES[(c.t * 7) % 60].dato) + '»', 3600); } }
-      c.paso(this.ia[0] ? this.ia[0].piensa(c) : i0, this.entrenaIA?.(c) || (this.ia[1] ? this.ia[1].piensa(c) : i1 || NADA)); this.eventos(); if (this.her) break;
+      this.ojo?.mira(c, i0); c.paso(this.ia[0] ? this.ia[0].piensa(c) : i0, this.entrenaIA?.(c) || (this.ia[1] ? this.ia[1].piensa(c) : i1 || NADA)); this.eventos(); if (this.her) break;
     }
     this.pinta(dt, Math.min(1, this.acum * 60));
-    if (c.fin) { if (!this.res) { this.res = { gana: c.fin.g, por: c.fin.por, s: c.f[0].stats, seg: c.t / 60, vida: c.f[0].hp / c.f[0].hpMax }; this.fint = 0; } this.fint += dt; if (this.fint > 3.1 && !this.listo) { this.listo = 1; J.en.enJuego = false; this.o.fin(this.res); } }
+    if (c.fin) { if (!this.res) { this.res = { gana: c.fin.g, por: c.fin.por, s: c.f[0].stats, seg: c.t / 60, vida: c.f[0].hp / c.f[0].hpMax, ojo: this.ojo?.t }; this.fint = 0; } this.fint += dt; if (this.fint > 3.1 && !this.listo) { this.listo = 1; J.en.enJuego = false; this.o.fin(this.res); } }
   }
   pinta(dt, al) {
     const J = this.J, c = this.c, E = J.esc, [a, b] = c.f; this.F.forEach((f, i) => f.anima(c.f[i], this.t, dt, { al })); if (this.quieto && b.st !== 'stun') this.F[1].vitrina('medita', this.t, dt);

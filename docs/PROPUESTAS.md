@@ -3,9 +3,8 @@
 *Ideas recogidas mientras se hacía. Ninguna está empezada. El autor elige.*
 
 ## Las tres que haría primero
-1. **Eco:** el juego guarda cómo peleas y arma un rival que pelea como tú. Lo mandas a un amigo como archivo, sin servidor. Costo: medio.
-2. **Parentescos:** diálogo especial cuando pelean padre e hijo o rivales de mito. Costo: bajo.
-3. **Un umbral que recuerda tu final.** Costo: medio.
+1. **Parentescos:** diálogo especial cuando pelean padre e hijo o rivales de mito. Costo: bajo.
+2. **Un umbral que recuerda tu final.** Costo: medio.
 
 ## Juego
 | Idea | Costo |

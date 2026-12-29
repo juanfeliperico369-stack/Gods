@@ -1,13 +1,13 @@
 {
   "name": "god-of-the-gods",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "God Of The Gods · Problem of Gods — juego de pelea 3D con trazo de cómic donde todos los dioses discuten el fin de los tiempos",
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "construir": "node tools/construir.mjs",
-    "prueba": "node tests/conexiones.mjs && node tests/simular.mjs 2"
+    "prueba": "node tests/conexiones.mjs && node tests/eco.mjs && node tests/simular.mjs 2"
   },
   "devDependencies": {
     "esbuild": "0.25.0",

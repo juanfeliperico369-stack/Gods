@@ -1,14 +1,17 @@
 // La mente del rival: `nivel` va de 0 (aprendiz) a 1 (dios furioso). Decide cada cierto número de cuadros, como una persona con reflejos.
 export class Mente {
-  constructor(n, nivel, estilo = 'bravo', r = Math.random) { Object.assign(this, { n, nivel, estilo, r, espera: 20, plan: null, dur: 0, lado: 1 }); }
+  constructor(n, nivel, estilo = 'bravo', r = Math.random) { Object.assign(this, { n, nivel, estilo, r, espera: 20, plan: null, dur: 0, lado: 1, harto: 0, ant: '' }); }
   piensa(c) {
     const yo = c.f[this.n], el = c.f[1 - this.n], r = this.r, N = this.nivel, i = { mx: 0, mz: 0 };
     const dx = el.x - yo.x, dz = el.z - yo.z, dist = Math.hypot(dx, dz) || .01, ux = dx / dist, uz = dz / dist;
     if (c.fin || c.listo) return i;
+    // Leer la costumbre: cada golpe básico seguido se nota más; variar lo borra. Machacar un botón deja de servir
+    if (el.st !== this.ant) { if (el.st === 'cast' || el.st === 'atrapa' || el.st === 'dodge') this.harto *= .5; this.ant = el.st; } if (el.st === 'atk' && el.t === 1) this.harto = el.mov.pose[0] === 'l' ? Math.min(16, this.harto + 1) : this.harto * .4; this.harto *= .9985;
+    const leo = Math.min(1, Math.max(0, this.harto - 5) / 6) * Math.min(1, N * 1.5);
     // Reflejos: ver venir un golpe o un rayo
-    const viene = el.st === 'atk' && el.fase === 0 && dist < el.mov.alc + .5 && el.t === Math.max(2, Math.round(9 - N * 6));
+    const viene = el.st === 'atk' && el.fase === 0 && dist < el.mov.alc + .5 && el.t === Math.max(2, Math.round((9 - N * 6) * (1 - leo) + 4 * leo));
     const rayo = c.cosas.some(q => q.i !== this.n && ((q.k === 'rayo' || q.k === 'ult') && q.en - q.t < 14 && q.en > q.t && Math.hypot(q.x - yo.x, q.z - yo.z) < q.r + .3 || (q.k === 'proy' || q.k === 'hielo') && Math.hypot(q.x - yo.x, q.z - yo.z) < 2 || q.k === 'zona' && Math.hypot(q.x - yo.x, q.z - yo.z) < q.r));
-    if (viene && r() < .12 + N * .6) this.pon(el.mov.agarre ? (r() < .5 ? 'golpe' : 'esquiva') : r() < (this.estilo === 'muro' ? .85 : .62) ? 'guardia' : 'esquiva', 16 + r() * 10);
+    if (viene && r() < .12 + N * .6 + leo * .5) this.pon(el.mov.agarre ? (r() < .5 ? 'golpe' : 'esquiva') : r() < (this.estilo === 'muro' ? .85 : .62) ? 'guardia' : 'esquiva', 16 + r() * 10);
     else if (rayo && c.t % 9 === 0 && r() < .1 + N * .55) this.pon('esquiva', 3);
     else if (--this.espera <= 0) { this.decide(c, yo, el, dist); this.espera = Math.round(30 - N * 20 + r() * (22 - N * 10)); }
     if (this.dur-- <= 0) this.plan = 'sigue';

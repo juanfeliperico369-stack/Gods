@@ -9,6 +9,7 @@ compartir~Compartir~Share~Compartilhar~Partager~Condividi~Teilen~Поделит�
 mando~Mando~Gamepad~Controle~Manette~Gamepad~Gamepad~Геймпад~コントローラー~手柄~게임패드~गेमपैड
 defabrica~Volver a los de siempre~Restore defaults~Restaurar padrão~Rétablir par défaut~Ripristina predefiniti~Standard wiederherstellen~По умолчанию~初期設定に戻す~恢复默认~기본값 복원~डिफ़ॉल्ट पर लौटें
 mesa~La mesa~The table~A mesa~La table~Il tavolo~Der Tisch~Стол~食卓~餐桌~식탁~मेज़
+eco~Eco~Echo~Eco~Écho~Eco~Echo~Эхо~こだま~回声~메아리~प्रतिध्वनि
 umbral~El Umbral~The Threshold~O Limiar~Le Seuil~La Soglia~Die Schwelle~Порог~境界の地~界域~경계의 땅~दहलीज़
 versus~Versus~Versus~Versus~Versus~Versus~Versus~Поединок~対戦~对战~대전~मुक़ाबला
 torneo~Torneo~Tournament~Torneio~Tournoi~Torneo~Turnier~Турнир~トーナメント~锦标赛~토너먼트~टूर्नामेंट

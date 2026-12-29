@@ -26,6 +26,8 @@
 | iPhone | No completado | Pide una Mac y cuenta de Apple. Mientras tanto se juega en Safari |
 | Once idiomas | En proceso | Menús y combate en 11. Historia y mitos en español, inglés y portugués; los demás ven inglés |
 | Diálogos entre parientes y enemigos de mito | Completado | 45 parejas en `src/datos/lazos.js`. Las palabras son inventadas; el motivo sale del mito |
+| Eco: un rival que pelea como tú | Completado | `src/nucleo/eco.js`. Se manda como texto o archivo |
+| Que machacar un botón no baste | Completado | El rival lee la costumbre (`src/nucleo/ia.js`). Al principio todavía sirve |
 | El Umbral cambia según tu final | Completado | Cinco mundos en `src/datos/umbral.js`; se cambian en la mesa de la llegada |
 | Reto del día | Completado | Un dios prestado y cinco rivales, igual para todo el mundo, sin internet |
 | Botones del mando cambiables | Completado | En Ajustes, Controles. Probado con un mando simulado, no con uno real |

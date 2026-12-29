@@ -1,10 +1,10 @@
 // Arranque: una escena, una partida, un bucle. Las pantallas viven en ui.js; el combate, en pelea.js; el mundo, en mundo.js.
 import { Escena } from './vista/escena.js'; import { Entrada, LIBRES } from './entrada.js'; import { carga, guarda, vestir, logrosNuevos } from './nucleo/progreso.js'; import { DIOSES, POR_ID, esFeViva } from './datos/dioses.js'; import { QUIETOS } from './datos/historia.js'; import { dioOlvidado } from './nucleo/cronica.js';
-import { ponIdioma, detecta, t, L } from './datos/idiomas.js'; import { TX } from './datos/textos.js'; import { enciende, tictac, duerme, suena, musica } from './audio.js'; import { $, $$, el, esc as X } from './dom.js'; import { CANAL } from './config.js'; import { conecta } from './tienda.js'; import { PANTALLAS } from './ui.js';
+import { ponIdioma, detecta, t, L } from './datos/idiomas.js'; import { TX } from './datos/textos.js'; import { enciende, tictac, duerme, suena, musica } from './audio.js'; import { $, $$, el, esc as X } from './dom.js'; import { CANAL } from './config.js'; import { limpiaCuenta, limpiaEco, ecoNuevo, MAXECOS } from './nucleo/eco.js'; import { conecta } from './tienda.js'; import { PANTALLAS } from './ui.js';
 import { Pelea } from "./pelea.js";
 export class Juego {
   constructor() {
-    this.p = carga(); this.tx = TX; this.juego = null; this.parado = false; this.caras = new Map(); this.cola = []; this.pila = [];
+    this.p = carga(); this.limpiaEcos(); this.tx = TX; this.juego = null; this.parado = false; this.caras = new Map(); this.cola = []; this.pila = [];
     if (!this.p.visto.canal) { this.p.visto.canal = 1; this.p.todo = CANAL !== 'normal'; } if (matchMedia('(prefers-reduced-motion:reduce)').matches && !this.p.visto.inicio) { this.p.aj.quieto = true; this.p.aj.temblor = 0; this.p.aj.destellos = .3; }
     ponIdioma(this.p.aj.idioma || detecta()); this.esc = new Escena($('#lienzo'), this.p.aj); this.en = new Entrada(this.p.aj); this.en.alTocar = () => { this.juego?.teclas?.(); document.body.dataset.uso = this.en.ultimo; }; document.body.dataset.uso = this.en.ultimo; this.viste_css();
     addEventListener('keydown', e => this.tecla(e)); document.addEventListener('visibilitychange', () => { duerme(document.hidden); if (document.hidden) { this.guarda(); if (this.juego?.c && !this.juego.c.fin) this.pausa(); } }); document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.closest('.tactil') && !b.disabled) suena(b.classList.contains('pri') ? 'ok' : 'ui'); });
@@ -18,7 +18,8 @@ export class Juego {
   }
   // ---- cosas que usan todas las pantallas ----
   guarda() { guarda(this.p); }
-  dios(id) { return POR_ID[id] || QUIETOS[id] || this.p.mios.find(d => d.id === id) || (id?.startsWith('fo') ? dioOlvidado(id.slice(2)) : POR_ID.atenea); }
+  dios(id) { return POR_ID[id] || QUIETOS[id] || this.p.mios.find(d => d.id === id) || this.p.ecos.find(e => e.k === id && e.d.look)?.d || (id?.startsWith('fo') ? dioOlvidado(id.slice(2)) : POR_ID.atenea); }
+  limpiaEcos() { const p = this.p, t = limpiaCuenta(p.eco?.t); p.eco = t ? { n: Math.max(0, p.eco.n | 0), t } : ecoNuevo(); p.ecos = p.ecos.map(limpiaEco).filter(Boolean).slice(0, MAXECOS); p.apodo = String(p.apodo || '').slice(0, 16); }
   miDios() { return this.dios(this.p.dios); }
   viste(d) { return vestir(this.p, d); }
   vale = (d) => this.p.aj.vivas || !esFeViva(d);
