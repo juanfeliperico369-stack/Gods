@@ -3,14 +3,13 @@
 *Ideas recogidas mientras se hacía. Ninguna está empezada. El autor elige.*
 
 ## Las tres que haría primero
-1. **Dúo:** dos dioses por lado, con relevo. Costo: alto.
-2. **Repetición:** guardar el remate como video para compartir. Costo: medio.
-3. **Francés completo:** historia y mitos. Costo: medio.
+1. **Repetición:** guardar el remate como video para compartir. Costo: medio.
+2. **Francés completo:** historia y mitos. Costo: medio.
+3. **Dos personas en la misma Wi‑Fi,** cada una en su aparato. Costo: alto.
 
 ## Juego
 | Idea | Costo |
 |---|---|
-| Dúo: dos dioses por lado, con relevo | Alto |
 | Dos personas en la misma Wi‑Fi | Alto |
 | Repetición para guardar el remate como video | Medio |
 

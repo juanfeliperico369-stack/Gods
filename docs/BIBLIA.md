@@ -1,6 +1,6 @@
 # God Of The Gods · Biblia del juego
 
-*Versión 1.6.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
+*Versión 1.7.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
 
 ## 1. En una frase
 Todos los dioses pelean por escribir el próximo universo, y la tribuna decide en quién cree.
@@ -61,6 +61,7 @@ Cada figura rompe una regla del juego. Son catorce:
 | Historia | «El Último Censo»: 10 cantos, 100 combates, decisiones de Fe, Razón o Caos y 4 finales |
 | Crónicas | Siete combates con dos velas, reliquias y eventos. Quien perdió contigo puede volver |
 | El Umbral | Mundo sin borde de diez paisajes: altares, cofres, gente que se vuelve creyente y dioses que retar. Después del final cambia: hay un mundo por cada desenlace, y se pasa de uno a otro en la mesa de la llegada. La gente pide favores, tus creyentes levantan un templo y los dioses olvidados que venciste tienen tumba |
+| Dúo | Dos dioses por lado, cada uno con el 62 % de su vida. Relevo en calma (gratis), en pleno golpe (50 de esencia, sigue el combo) o de rescate (100, o 60 si se conocen del mito). Quien descansa recupera hasta el 40 % de lo perdido. Racha sin fin contra las parejas del mito |
 | Juicio | Solo Herejía: quince casos, tres velas y el reloj. Escoges qué hizo una figura, o a quién le dirías una acusación |
 | Cuentas viejas | 45 parejas que se conocen de su mito. Hablan antes de pelear, rematan al final y dan 25 % más de experiencia |
 | Versus | Contra la máquina o dos personas en el mismo aparato |

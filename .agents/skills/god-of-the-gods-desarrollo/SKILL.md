@@ -48,3 +48,7 @@ Seco, cercano, con humor negro. Se ríe del dios, nunca de quien reza. Español 
 ## Favores, templo y Juicio
 - Reglas en `src/nucleo/favores.js` y `juicio.js`; textos en `src/datos/favores.js`; dibujo en `src/vista/templo.js`; el mundo los une en `src/mundo.js`.
 - Prueba: `node tests/mundo.mjs`.
+
+## Dúo
+- Reglas del relevo en `combate.js` (`releva`, `cambia`); racha y decisiones del rival en `src/nucleo/duo.js`; en pantalla, `relevo()` de `src/pelea.js`.
+- Prueba: `node tests/duo.mjs`.

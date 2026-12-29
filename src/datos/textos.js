@@ -1,6 +1,22 @@
 // Nombres y explicaciones cortas de las reglas, en español e inglés.
 import { P } from './idiomas.js';
 export const TX = {
+  // Dúo
+  s_duo: P("Dos dioses por lado, con relevo|Two gods a side, with tag-ins"),
+  duo_x: P("Un solo botón llama a tu pareja: {R}. En calma no cuesta nada. A mitad de un golpe gasta media barra de esencia y el combo sigue. Si te están pegando, es un rescate: entra empujando.|One button calls your partner: {R}. When things are calm it is free. Mid-strike it spends half a bar of essence and the combo goes on. If you are being hit, it is a rescue: they come in pushing."),
+  duo_y: P("Quien descansa se cura un poco. Entre peleas también, y quien cayó vuelve con un cuarto de vida.|Whoever rests heals a little. So do both between fights, and whoever fell returns with a quarter of their life."),
+  duo_con: P("Se conocen de antes: el rescate cuesta menos.|They go way back: rescues cost less."),
+  duo_noc: P("No se conocen. Todavía.|They do not know each other. Yet."),
+  duo_n: P("Pareja {n}|Pair {n}"),
+  duo_mej: P("Tu mejor racha: {n}|Your best streak: {n}"),
+  duo_yo: P("Quien empieza|Who starts"),
+  duo_el: P("Quien espera|Who waits"),
+  duo_cae: P("Cae {n}. Entra {m}.|{n} falls. {m} steps in."),
+  duo_fin: P("Cayeron los dos. Parejas vencidas: {n}|Both have fallen. Pairs beaten: {n}"),
+  duo_re: P("¡Rescate!|Rescue!"),
+  duo_ia: P("Dúo contra el juego|Duo against the game"),
+  duo_2p: P("Dúo de dos personas|Two-player duo"),
+  duo_deja: P("Empezar de nuevo|Start over"),
   // Favores, templo y Juicio
   apago2: P("Se apagó. No pasa nada: en la fogata hay más.|It went out. No harm done: there is more at the campfire."),
   atrapa: P("¡La tienes!|Got it!"),

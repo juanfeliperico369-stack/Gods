@@ -26,6 +26,8 @@
 | iPhone | No completado | Pide una Mac y cuenta de Apple. Mientras tanto se juega en Safari |
 | Once idiomas | En proceso | Menús y combate en 11. Historia y mitos en español, inglés y portugués; los demás ven inglés |
 | Diálogos entre parientes y enemigos de mito | Completado | 45 parejas en `src/datos/lazos.js`. Las palabras son inventadas; el motivo sale del mito |
+| Dúo: dos dioses por lado, con relevo | Completado | `src/nucleo/duo.js` y `cambia()` en `combate.js` |
+| Ningún lado gana los choques | Completado | Lo vigila `tests/simular.mjs` |
 | El Umbral con favores, templo y tumbas | Completado | `src/nucleo/favores.js`, `src/vista/templo.js`. Nada da ventaja al pelear |
 | El Juicio: un modo solo de Herejía | Completado | `src/nucleo/juicio.js` |
 | Eco: un rival que pelea como tú | Completado | `src/nucleo/eco.js`. Se manda como texto o archivo |

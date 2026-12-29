@@ -26,7 +26,8 @@
 | 1.4.0 | **Hecha.** Diálogos especiales entre parientes y enemigos de mito, y El Umbral que cambia según tu final | Nadie |
 | 1.5.0 | **Hecha.** Eco: un rival que pelea como tú y se manda como archivo | Nadie |
 | 1.6.0 | **Hecha.** Favores de la gente, templo, tumbas y el Juicio | Nadie |
-| 1.7 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |
+| 1.7.0 | **Hecha.** Dúo con relevo y choques parejos | Nadie |
+| 1.8 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |
 | 2.0 | Auditoría completa, mudanza a privado y Steam | El autor da la orden |
 
 ## Qué hay que ver para pasar de fase

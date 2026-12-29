@@ -40,7 +40,7 @@ export class Mente {
       if (op.length) return this.pon('P' + (op[r() < .75 ? 0 : op.length - 1][0] + 1), 4);
     }
     if (el.st === 'stun') return this.pon(r() < .3 ? 'fuerte' : 'golpe', 40);
-    if (el.st === 'down') return this.pon('ronda', 24);
+    if (el.st === 'ko') return this.pon('aleja', 30); if (el.st === 'down') return this.pon('ronda', 24);
     if (el.st === 'guard' && dist < 2.6 && r() < .3 + N * .5) return this.pon(r() < .75 ? 'agarre' : 'fuerte', 30);
     if (dist < 2.6) {
       const k = r(); const ag = E === 'bravo' ? .62 : E === 'muro' ? .42 : E === 'brujo' ? .5 : .52;

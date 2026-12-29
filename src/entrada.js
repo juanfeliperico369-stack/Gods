@@ -1,10 +1,10 @@
 // Teclado, mandos y dedos. Todo termina en lo mismo: dirección + botones, para el jugador 1 y el 2.
-export const ACC = ['L', 'H', 'G', 'D', 'T', 'P1', 'P2', 'P3', 'U', 'V', 'Q'];
+export const ACC = ['L', 'H', 'G', 'D', 'T', 'P1', 'P2', 'P3', 'U', 'V', 'Q', 'R'];
 export const TECLAS = [
-  { arr: 'KeyW', aba: 'KeyS', izq: 'KeyA', der: 'KeyD', L: 'KeyJ', H: 'KeyK', T: 'KeyL', G: 'ShiftLeft', D: 'Space', P1: 'KeyU', P2: 'KeyI', P3: 'KeyO', U: 'KeyF', V: 'KeyR', Q: 'KeyQ' },
-  { arr: 'ArrowUp', aba: 'ArrowDown', izq: 'ArrowLeft', der: 'ArrowRight', L: 'Numpad1', H: 'Numpad2', T: 'Numpad3', G: 'Numpad0', D: 'NumpadDecimal', P1: 'Numpad4', P2: 'Numpad5', P3: 'Numpad6', U: 'Numpad7', V: 'Numpad8', Q: 'Numpad9' }
+  { arr: 'KeyW', aba: 'KeyS', izq: 'KeyA', der: 'KeyD', L: 'KeyJ', H: 'KeyK', T: 'KeyL', G: 'ShiftLeft', D: 'Space', P1: 'KeyU', P2: 'KeyI', P3: 'KeyO', U: 'KeyF', V: 'KeyR', Q: 'KeyQ', R: 'KeyE' },
+  { arr: 'ArrowUp', aba: 'ArrowDown', izq: 'ArrowLeft', der: 'ArrowRight', L: 'Numpad1', H: 'Numpad2', T: 'Numpad3', G: 'Numpad0', D: 'NumpadDecimal', P1: 'Numpad4', P2: 'Numpad5', P3: 'Numpad6', U: 'Numpad7', V: 'Numpad8', Q: 'Numpad9', R: 'NumpadAdd' }
 ];
-export const MANDO = { L: 2, H: 3, D: 0, T: 1, G: 5, P1: 4, P2: 6, P3: 7, V: 11, U: 10, Q: 12 };
+export const MANDO = { L: 2, H: 3, D: 0, T: 1, G: 5, P1: 4, P2: 6, P3: 7, V: 11, U: 10, Q: 12, R: 8 };
 // 9 es la pausa y 13–15 mueven: esos no se cambian. Los mandos de Sony se nombran con sus figuras.
 export const LIBRES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 16, 17]; const XB = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'L3', 'R3', '⬆', '⬇', '⬅', '➡'], PS = ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options', 'L3', 'R3', '⬆', '⬇', '⬅', '➡'];
 export class Entrada {
@@ -14,7 +14,7 @@ export class Entrada {
     addEventListener('keyup', e => this.ab.delete(e.code)); addEventListener('blur', () => { this.ab.clear(); this.tac.ab.clear(); this.tac.mx = this.tac.my = 0; });
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && this.ultimo !== 'tactil') { this.ultimo = 'tactil'; this.alTocar(); } });
   }
-  mapa(n) { return this.aj.teclas?.[n] || TECLAS[n]; }
+  mapa(n) { const q = this.aj.teclas?.[n]; return !q ? TECLAS[n] : q.R ? q : { ...q, R: TECLAS[n].R }; }
   boton(a) { const b = this.aj.mando?.[a]; return LIBRES.includes(b) ? b : MANDO[a]; }
   nombreBoton(a) { const b = this.boton(a), g = this.mandos()[0]; return (/054c|sony|dualshock|dualsense|playstation/i.test(g?.id || '') ? PS : XB)[b] || 'M' + b; }
   // Cómo se llama una acción en lo que la persona está usando
@@ -41,4 +41,4 @@ export class Entrada {
     for (const b of caja.querySelectorAll('[data-a]')) { const a = b.dataset.a; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (a === 'G' && this.aj.guardiaFija) { const on = !this.tac.ab.has('G'); on ? this.tac.ab.add('G') : this.tac.ab.delete('G'); b.classList.toggle('on', on); return; } this.tac.ab.add(a); this.tac.nue.add(a); b.classList.add('on'); }); const f = () => { if (a === 'G' && this.aj.guardiaFija) return; this.tac.ab.delete(a); b.classList.remove('on'); }; b.addEventListener('pointerup', f); b.addEventListener('pointercancel', f); }
   }
 }
-export function nombreTecla(c) { return ({ Space: '␣', ShiftLeft: '⇧', ShiftRight: '⇧', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', NumpadDecimal: 'Num .', ControlLeft: 'Ctrl', Enter: '↵', Tab: '⇥' })[c] || (c || '').replace(/^Key|^Digit/, '').replace('Numpad', 'Num '); }
+export function nombreTecla(c) { return ({ Space: '␣', ShiftLeft: '⇧', ShiftRight: '⇧', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', NumpadDecimal: 'Num .', NumpadAdd: 'Num +', ControlLeft: 'Ctrl', Enter: '↵', Tab: '⇥' })[c] || (c || '').replace(/^Key|^Digit/, '').replace('Numpad', 'Num '); }

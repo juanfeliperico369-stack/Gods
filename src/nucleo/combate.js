@@ -12,7 +12,7 @@ export const GOLPES = {
   h2: { ini: 11, act: 5, rec: 22, d: 9, alc: 1.95, emp: .05, atu: 30, gu: 18, av: .06, pose: 'h2', lanza: .2, fuerte: 1 },
   ag: { ini: 8, act: 3, rec: 24, d: 13, alc: 1.45, pose: 'ag', agarre: 1, av: .05 }
 };
-export const COSTO = 100, ESMAX = 300, FE_VERDAD = 68, DUR_VERDAD = 600;
+export const COSTO = 100, SIGUE = 50, ESPERA = 240, ESMAX = 300, FE_VERDAD = 68, DUR_VERDAD = 600;
 export const PODERES = ['proy', 'rayo', 'onda', 'emb', 'zona', 'dren', 'cura', 'esc', 'tele', 'hielo', 'lluvia', 'inv'];
 export const DOGMAS = ['trueno', 'balanza', 'sangre', 'engano', 'marea', 'forja', 'muerte', 'sol', 'noche', 'destino', 'cosecha', 'guerra', 'caos', 'silencio'];
 const LIM = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -34,6 +34,9 @@ export class Combate {
   constructor(a, b, o = {}) {
     this.r = azar(o.semilla ?? 1); this.f = [luchador(a, 0, o.modA), luchador(b, 1, o.modB)];
     this.o = o; this.fe = 50; this.t = 0; this.pausa = 0; this.ev = []; this.cosas = []; this.fin = null; this.lim = (o.tiempo ?? 99) * 60; this.listo = o.sinIntro ? 0 : 100;
+    // Dúo: quien espera en la banca, el que cayó y va a ser reemplazado, el descanso entre relevos y lo que cuesta un rescate
+    this.banca = [o.a2 ? luchador(o.a2, 0, o.modA) : null, o.b2 ? luchador(o.b2, 1, o.modB) : null]; this.caido = [0, 0]; this.relT = [0, 0]; this.precio = [o.conA ? 60 : 100, o.conB ? 60 : 100];
+    this.duo = !!(o.a2 || o.b2); if (this.duo) this.f.forEach((f, n) => { const q = this.banca[n], v = (n ? o.vidasB : o.vidasA) || [1, 1]; [f, q].forEach((w, k) => { if (!w) return; w.pu = k; w.hpMax = Math.round(w.hpMax * .62); w.hp = w.hpIn = w.tope = Math.max(1, w.hpMax * v[k]); w.stats = f.stats; }); }); this.total = this.f.map((f, n) => f.hpMax + (this.banca[n]?.hpMax || 0));
     this.quietud = o.quietud || 0;           // prueba de la quietud: gana quien aguanta sin pegar
   }
   feDe(i) { return i ? 100 - this.fe : this.fe; }
@@ -48,17 +51,33 @@ export class Combate {
     this.t++; for (const f of this.f) { f.px = f.x; f.py = f.y; f.pz = f.z; }
     if (this.listo > 0) { this.listo--; if (!this.listo) this.e('pelea'); inA = inB = NADA; }
     if (this.fin) inA = inB = NADA;
+    if (this.duo && !this.fin && !this.listo) { this.releva(0); this.releva(1); }
     const [a, b] = this.f;
     this.controla(a, inA, b, 0); this.controla(b, inB, a, 1);
     this.mueve(a, b); this.mueve(b, a); this.separa(a, b);
-    this.pega(a, b, 0); this.pega(b, a, 1);
+    if (this.t & 1) { this.pega(a, b, 0); this.pega(b, a, 1); } else { this.pega(b, a, 1); this.pega(a, b, 0); } // si chocan en el mismo cuadro, la prioridad se alterna: ningún lado manda
     this.cosasPaso(); if (!this.fin && !this.listo) { this.dogma(0); this.dogma(1); }
     if (!this.fin && !this.listo) {
       if (this.quietud) { if (a.stats.golpes > 0) this.acaba(1, 'ira'); else if (--this.quietud <= 0) this.acaba(0, 'quietud'); }
-      if (this.lim > 0 && !this.quietud && --this.lim <= 0) { const pa = a.hp / a.hpMax, pb = b.hp / b.hpMax; this.acaba(pa === pb ? (this.fe >= 50 ? 0 : 1) : pa > pb ? 0 : 1, 'tiempo'); }
+      if (this.lim > 0 && !this.quietud && --this.lim <= 0) { const pa = this.vidaDe(0), pb = this.vidaDe(1); this.acaba(pa === pb ? (this.fe >= 50 ? 0 : 1) : pa > pb ? 0 : 1, 'tiempo'); }
     }
   }
-  guarda(f, i) { for (const k of ['V', 'U', 'P1', 'P2', 'P3', 'T', 'D', 'H', 'L']) if (i[k]) { f.buf = k; f.bufT = 9; f.bmx = i.mx; f.bmz = i.mz; break; } }
+  vidaDe(n) { return (this.f[n].hp + (this.banca[n]?.hp || 0)) / this.total[n]; }
+  // Un solo botón, tres relevos: en calma es gratis, a mitad de un golpe sigue el combo y si te están pegando es un rescate
+  releva(n) {
+    const f = this.f[n], q = this.banca[n]; if (this.relT[n] > 0) this.relT[n]--; if (this.caido[n]) { if (!--this.caido[n]) this.cambia(n, 'cae'); return; } if (!q) return; if (q.hp < q.tope) q.hp = Math.min(q.tope, q.hp + .045);
+    if (!(f.rB > 0)) return; f.rB--; if (this.relT[n]) return;
+    if (this.libre(f)) this.cambia(n, 'calma'); else if (f.st === 'atk' && f.golpeado && !f.mov.agarre && f.es >= SIGUE) this.cambia(n, 'golpe'); else if ((f.st === 'hit' || f.st === 'air') && f.es >= this.precio[n]) this.cambia(n, 'rescate');
+  }
+  cambia(n, modo) {
+    const f = this.f[n], q = this.banca[n], o = this.f[1 - n], dx = o.x - f.x, dz = o.z - f.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, at = modo === 'golpe' ? .1 : modo === 'cae' ? 5 : 1.1;
+    f.tope = Math.min(f.hpMax, f.hp + Math.max(0, f.hpIn - f.hp) * .4); f.verdad = f.escudo = f.escudoT = f.rB = f.vy = f.hielo = 0; f.y = 0; this.f[n] = q; this.banca[n] = f.hp > 0 ? f : null; this.relT[n] = modo === 'cae' ? 90 : ESPERA;
+    Object.assign(q, { x: f.x - ux * at, z: f.z - uz * at, y: 0, vx: 0, vy: 0, vz: 0, rot: Math.atan2(dx, dz), hpIn: q.hp, es: f.es - (modo === 'golpe' ? SIGUE : modo === 'rescate' ? this.precio[n] : 0), guardia: Math.max(60, f.guardia), hereje: f.hereje, combo: modo === 'golpe' ? f.combo : 0, comboT: modo === 'golpe' ? 70 : 0, recibidos: 0, lejos: 0, sinGolpe: 0, buf: null, bufT: 0, rB: 0, esquivaT: 0, inv: modo === 'cae' ? 60 : modo === 'rescate' ? 34 : 12, proyectado: 0 }); this.dentro(q); q.px = q.x; q.py = 0; q.pz = q.z;
+    if (modo === 'golpe') { this.ataca(q, 'l3', 3); q.t = 1; } else { this.pon(q, 'dodge', 16); q.ex = ux; q.ez = uz; }
+    if (modo === 'rescate') { q.stats.rescate = (q.stats.rescate || 0) + 1; this.pausa = 8; if (d < 3.4 && !this.invul(o)) { this.pon(o, 'stun', 30); this.empuja(o, q, .24); o.combo = 0; } }
+    this.e('relevo', { i: n, modo, x: q.x, z: q.z, sale: f });
+  }
+  guarda(f, i) { if (i.R) f.rB = 9; for (const k of ['V', 'U', 'P1', 'P2', 'P3', 'T', 'D', 'H', 'L']) if (i[k]) { f.buf = k; f.bufT = 9; f.bmx = i.mx; f.bmz = i.mz; break; } }
 
   controla(f, i, o, n) {
     f.t++; f.gT++; if (f.bufT > 0 && --f.bufT === 0) f.buf = null; if (f.esquivaT > 0) f.esquivaT--; if (f.inv > 0) f.inv--;
@@ -135,7 +154,7 @@ export class Combate {
     if (p.t === 'tele') { this.e('tele', { x: f.x, z: f.z, i: n }); const os = Math.sin(o.rot), oc = Math.cos(o.rot); f.x = o.x - os * 1.2; f.z = o.z - oc * 1.2; f.rot = Math.atan2(o.x - f.x, o.z - f.z); this.dentro(f); this.e('tele', { x: f.x, z: f.z, i: n }); this.ataca(f, 'h1', 3); f.t = 7; }
     if (p.t === 'emb') { f.pd = D(10); this.pon(f, 'emb', 26); }
   }
-  cura(f, v) { v = Math.min(v, f.hpMax - f.hp); if (v > 0) { f.hp += v; this.e('cura', { i: f.lado, v }); } }
+  cura(f, v) { if (f.hp <= 0) return; v = Math.min(v, f.hpMax - f.hp); if (v > 0) { f.hp += v; this.e('cura', { i: f.lado, v }); } }
   invul(o) { return o.inv > 0 || (o.st === 'dodge' && o.t >= 2 && o.t <= 14) || o.st === 'down' || o.st === 'up' || o.st === 'ko' || o.st === 'agarrado'; }
 
   pega(f, o, n) {
@@ -158,7 +177,7 @@ export class Combate {
   empuja(o, f, v) { const a = Math.atan2(o.x - f.x, o.z - f.z); o.vx += Math.sin(a) * v; o.vz += Math.cos(a) * v; }
 
   dana(n, d, g) {
-    const f = this.f[n], o = this.f[1 - n]; if (this.fin) return 0;
+    const f = this.f[n], o = this.f[1 - n]; if (this.fin || this.caido[1 - n]) return 0;
     d *= .92 + this.feDe(n) / 620; if (f.verdad) d *= 1.2; if (f.sombra > 0) { d *= 1.35; f.sombra = 0; this.e('sombra', { i: n }); }
     if (f.d.dog === 'muerte' && f.hp < f.hpMax * .42) d *= 1.32;
     if ((f.d.dog === 'balanza' || o.d.dog === 'balanza') && o.hp / o.hpMax > f.hp / f.hpMax) d *= 1.1;
@@ -195,9 +214,10 @@ export class Combate {
     return d;
   }
   resta(o, d, n) {
-    if (this.fin) return; o.hp -= d;
+    if (this.fin || this.caido[o.lado]) return; o.hp -= d;
     if (o.hp <= 0) {
       if (o.destino) { o.destino = 0; o.hp = 1; o.inv = 70; this.e('destino', { i: o.lado }); return; }
+      if (this.banca[o.lado]) { o.hp = 0; this.pon(o, 'ko'); o.vy = .15; o.y = Math.max(o.y, .05); this.empuja(o, this.f[n], .12); this.caido[o.lado] = 95; this.pausa = 18; this.mueveFe(n, 6); this.e('cae1', { i: o.lado, d: o.d, m: this.banca[o.lado].d }); return; }
       o.hp = 0; this.acaba(n, 'ko');
     }
   }
@@ -246,7 +266,7 @@ export class Combate {
     }
   }
   // La Herejía: una vez por combate se le dice al rival algo sobre él. Si es verdad, su fe se quiebra; si es mentira, la tuya.
-  puedeHerejia(n) { const f = this.f[n]; return !this.fin && !this.listo && f.hereje > 0 && f.es >= 50 && this.f[1 - n].d.dato && !this.quietud; }
+  puedeHerejia(n) { const f = this.f[n]; return !this.fin && !this.listo && !this.caido[0] && !this.caido[1] && f.hereje > 0 && f.es >= 50 && this.f[1 - n].d.dato && !this.quietud; }
   herejia(n, verdad) {
     const f = this.f[n], o = this.f[1 - n]; if (!f.hereje) return; f.hereje--; f.es = Math.max(0, f.es - 50);
     if (verdad) { this.mueveFe(n, 24); this.pon(o, 'stun', 96); o.y = 0; o.verdad = 0; o.escudo = 0; this.resta(o, 5, n); } else { this.mueveFe(1 - n, 18); this.pon(f, 'stun', 40); }
