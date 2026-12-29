@@ -5,6 +5,7 @@
 | Pedido | Estado | Nota |
 |---|---|---|
 | Juego de pelea 3D con aire de cómic | Completado | Dibujo por código: contorno de tinta y trama |
+| Recursos de dibujo: ruido, normales, rugosidad, oclusión, HDRI, sombras, reflejos, dispersión, partículas, luz y niebla volumétricas, día y noche, desenfoque, etalonaje, geometría, PBR, atmósfera, nubes, cáusticas, borde fresco, resplandor y ACES | Completado | Los 28 de la lista (repetidos incluidos), sin perder el estilo. Uno por uno en `ARTE.md`. Falta medirlo en un celular real |
 | Cámaras panorámica, cenital y tercera persona | Completado | Se cambian en plena pelea |
 | Todos los dioses, mitos y folclor | En proceso | 66 figuras de 27 grupos (culturas, religiones, literatura y mortales), más dioses olvidados inventados al vuelo. «Todos» no tiene fin: la lista para seguir está en `PROPUESTAS.md` |
 | Gladiadores, espartanos, romanos, ciencia ficción | Completado | Entre las 66 |

@@ -15,7 +15,7 @@ export class Efectos {
  else if(i.x<1.5){ if(r>1.-t) discard; if(r>.8-t) k=uLinea; } else if(i.x<2.5){ if(abs(u.y)>1.-abs(u.x)||abs(u.x)<t*.9-.1) discard; }
  else if(i.x<3.5){ float e=.8+.14*sin(a*5.+i.w*9.); if(r>e) discard; if(trama(gl_FragCoord.xy*(110./uAlto),.75)<t*1.2) discard; if(r>e-.12) k=uLinea; else if(u.y<-.1) k*=.78; }
  else { float e=.3+t*.68; if(abs(r-e)>.13*(1.-t)) discard; }
- gl_FragColor=vec4(k,1.);
+ gl_FragColor=salida(k*(i.x<2.6?1.55:i.x>3.5?1.7:1.));
  #include <colorspace_fragment>
 }` })); this.m.frustumCulled = false; this.m.renderOrder = 5; this.g.add(this.m); this.k = new THREE.Color(); for (let i = 0; i < NP; i++) this.inf[i * 4 + 2] = 1;
     // Piezas reutilizables: discos de suelo, columnas de rayo y bolas
@@ -30,18 +30,18 @@ export class Efectos {
     const l = this.libres[tipo]; let m = l.pop();
     if (!m) m = new THREE.Mesh(this[tipo], new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...G, c: { value: new THREE.Color() }, k: { value: 0 }, modo: { value: 0 }, dir: { value: 0 } },
       vertexShader: `varying vec3 p; varying vec3 vN,vP; uniform float modo,uTiempo,k; void main(){ p=position; vec3 q=position; if(modo>2.5&&modo<3.5){ float s=floor(position.y*9.+.5); float o=sin(s*7.3+floor(uTiempo*24.)*2.1); q.x+=o*1.4*step(-.45,position.y); q.z+=cos(s*5.1+floor(uTiempo*24.)*3.)*1.4*step(-.45,position.y); } if(modo>3.5&&modo<4.5) q*=1.+.22*sin(position.x*9.+uTiempo*30.)*sin(position.y*8.); vN=normalize((modelMatrix*vec4(normal,0.)).xyz); vec4 w=modelMatrix*vec4(q,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `varying vec3 p,vN,vP; uniform vec3 c,uLinea; uniform float k,modo,uTiempo,uAlto; ${TRAMA} void main(){ float r=length(p.xz); vec3 o=c; vec2 px=gl_FragCoord.xy*(150./uAlto);
+      fragmentShader: `varying vec3 p,vN,vP; uniform vec3 c,uLinea; uniform float k,modo,uTiempo,uAlto,uSomOn; ${TRAMA} void main(){ float r=length(p.xz); vec3 o=c; vec2 px=gl_FragCoord.xy*(150./uAlto);
  if(modo<.5){ float an=atan(p.x,p.z); if(r>.96) o=c; else if(r>.88) o=uLinea; else if(r<k) { if(trama(px,.42)<.5) discard; } else if(abs(fract(an*1.273+uTiempo)-.5)>.12||r<.7) discard; }
  else if(modo<1.5){ if(r<.8) discard; if(r<.85||r>.97) o=uLinea; else if(r<.9) o=vec3(1.); if(k>.6&&trama(px,.7)<(k-.6)*2.5) discard; }
  else if(modo<2.5){ float an=atan(p.x,p.z)+r*5.-uTiempo*3.; float s=sin(an*3.); if(r>.93+.05*sin(an*4.)) discard; if(r>.87) o=uLinea; else if(s>.45) o=mix(c,vec3(1.),.55); else if(s<-.3&&trama(px,.45)<.5) discard; if(trama(px*.7,.75)<k) discard; }
  else if(modo<3.5){ float f=abs(dot(normalize(vN),normalize(cameraPosition-vP))); o=f>.55?vec3(1.):f>.25?c:uLinea; if(trama(px,.75)<k) discard; }
  else if(modo<4.5){ float f=dot(normalize(vN),normalize(cameraPosition-vP)); o=f>.72?vec3(1.):f>.32?c:uLinea; }
  else if(modo<5.5){ float f=1.-abs(dot(normalize(vN),normalize(cameraPosition-vP))); float h=trama(vec2(atan(p.x,p.z)*4.,p.y*6.+uTiempo*.6),.3); if(f<.62&&h<.5) discard; o=f>.86?vec3(1.):c; if(trama(px,.75)<k) discard; }
- else { if(r>.98||trama(px,.55*(1.-r*.35))<.5) discard; o=uLinea; }
- gl_FragColor=vec4(o,1.);
+ else { if(r>.98||trama(px,mix(.55,.4,uSomOn)*(1.-r*.35))<.5) discard; o=uLinea; }
+ gl_FragColor=salida(modo<5.6&&modo>.6?o*(modo>2.5&&modo<4.5?2.1:1.5):o);
  #include <colorspace_fragment>
 }` }));
-    m.tipo = tipo; m.material.uniforms.c.value.set(color); m.material.uniforms.modo.value = modo; m.material.uniforms.k.value = 0; m.visible = true; m.renderOrder = tipo === 'disco' ? 1 : 4; m.frustumCulled = false; m.rotation.set(0, 0, 0); this.g.add(m); return m;
+    m.tipo = tipo; m.material.uniforms.c.value.set(color); m.material.uniforms.modo.value = modo; m.material.uniforms.k.value = 0; m.visible = true; m.renderOrder = tipo === 'disco' ? 1 : 4; m.frustumCulled = false; m.layers.set(tipo === 'disco' ? 2 : 0); m.rotation.set(0, 0, 0); this.g.add(m); return m;
   }
   suelta(m) { this.g.remove(m); this.libres[m.tipo].push(m); }
   uno(tipo, color, modo, dur, f) { const m = this.malla(tipo, color, modo); f(m, 0); this.unos.push({ m, t: 0, dur, f }); return m; }
@@ -70,4 +70,17 @@ export class Efectos {
     for (const u of this.unos) { u.t += dt; u.f(u.m, Math.min(1, u.t / u.dur)); } if (this.unos.some(u => u.t >= u.dur)) { for (const u of this.unos) if (u.t >= u.dur) this.suelta(u.m); this.unos = this.unos.filter(u => u.t < u.dur); }
   }
   limpia() { for (const v of this.mapa.values()) this.suelta(v); this.mapa.clear(); for (const u of this.unos) this.suelta(u.m); this.unos = []; for (let i = 0; i < NP; i++) this.inf[i * 4 + 2] = 1; }
+}
+
+// Partículas del lugar: polvo, brasas, nieve, pétalos o lluvia. Se mueven solas en la tarjeta gráfica, alrededor de la cámara
+export class Aire {
+  constructor(escena) {
+    const N = this.N = 150, g = new THREE.InstancedBufferGeometry(), a = new Float32Array(N * 4); for (let i = 0; i < a.length; i++) a[i] = Math.random(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('s', new THREE.InstancedBufferAttribute(a, 4)); this.gg = g;
+    this.u = { ...G, c: { value: new THREE.Color() }, q: { value: new THREE.Vector4() }, cen: { value: new THREE.Vector3() } };
+    this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: this.u, vertexShader: `attribute vec4 s; uniform vec4 q; uniform vec3 cen; uniform float uTiempo; varying vec2 u; varying float k; void main(){ u=position.xy; vec3 B=vec3(20.,8.,20.); vec3 p=s.xyz*B; float t=uTiempo; p.y-=t*q.y*(.6+s.w*.8); p.x+=sin(t*(.4+s.w)+s.y*40.)*.7+t*.25; p.z+=cos(t*(.3+s.x)+s.w*30.)*.7; p=mod(p-cen,B)-B*.5+cen; p.y+=2.6; k=q.x<1.5?.45+.55*sin(t*(1.5+s.w*3.)+s.x*60.):1.; vec4 v=viewMatrix*vec4(p,1.); float a=t*(s.w*3.-1.5)+s.x*6.,c=cos(a),n=sin(a); vec2 o=position.xy*q.z*(.6+s.w*.9); if(q.x>2.5) o.x*=.35+.65*abs(sin(t*(1.+s.w*2.)+s.y*9.)); if(q.x>1.5&&q.x<2.5&&q.y>1.) o.y*=7.; else o=vec2(o.x*c-o.y*n,o.x*n+o.y*c); if(-v.z<1.6) o*=0.; v.xy+=o; gl_Position=projectionMatrix*v; }`,
+      fragmentShader: `uniform vec3 c; uniform vec4 q; varying vec2 u; varying float k; ${TRAMA} void main(){ float r=length(u); if(q.x>2.5){ if(length(vec2(u.x*1.5,u.y))>1.-.25*u.y) discard; } else if(q.x<1.5){ if(abs(u.x)+abs(u.y)>max(k,.12)) discard; } else if(r>1.) discard; gl_FragColor=salida(q.w>0.?c*(1.+q.w):alumbra(c*(u.x>0.?1.:.82),.3));
+ #include <colorspace_fragment>
+}` })); this.m.frustumCulled = false; this.m.renderOrder = 3; this.m.layers.set(2); escena.add(this.m);
+  }
+  pon(a, n) { this.m.visible = !!a && n > 0; if (!a) return; this.u.c.value.set('#' + a[1]); this.u.q.value.set(a[0], a[2], a[3], a[4]); this.gg.instanceCount = n; }
 }

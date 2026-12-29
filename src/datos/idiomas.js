@@ -64,6 +64,8 @@ contorno~Grosor del contorno~Outline width~Espessura do contorno~Épaisseur du t
 temblor~Temblor de cámara~Camera shake~Tremor da câmera~Tremblement~Scossa~Kamerawackeln~Тряска камеры~画面の揺れ~镜头震动~화면 흔들림~कैमरा कंपन
 destellos~Destellos~Flashes~Clarões~Flashs~Lampi~Blitze~Вспышки~フラッシュ~闪光~섬광~चमक
 quieto~Menos movimiento~Reduce motion~Menos movimento~Moins de mouvement~Meno movimento~Weniger Bewegung~Меньше движения~動きを減らす~减少动态~움직임 줄이기~कम गति
+ciclo~Día y noche~Day and night~Dia e noite~Jour et nuit~Giorno e notte~Tag und Nacht~День и ночь~昼と夜~昼夜~낮과 밤~दिन और रात
+desenfoque~Desenfoque de movimiento~Motion blur~Desfoque de movimento~Flou de mouvement~Sfocatura di movimento~Bewegungsunschärfe~Размытие в движении~モーションブラー~动态模糊~모션 블러~मोशन ब्लर
 fluido~Animación fluida~Smooth animation~Animação fluida~Animation fluide~Animazione fluida~Flüssige Animation~Плавная анимация~なめらかな動き~流畅动画~부드러운 동작~सहज एनिमेशन
 musica~Música~Music~Música~Musique~Musica~Musik~Музыка~音楽~音乐~음악~संगीत
 efectos~Efectos~Effects~Efeitos~Effets~Effetti~Effekte~Эффекты~効果音~音效~효과음~ध्वनि प्रभाव

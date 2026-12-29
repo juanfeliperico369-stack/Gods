@@ -1,6 +1,6 @@
 # God Of The Gods · Las diez fases
 
-*28 de diciembre de 2026. El plan cambia cuando el autor lo diga: una fase puede volver a abrirse. El estado de cada pedido está en `PLAN-VIVO.md`.*
+*29 de diciembre de 2026. El plan cambia cuando el autor lo diga: una fase puede volver a abrirse. El estado de cada pedido está en `PLAN-VIVO.md`.*
 
 | | Fase | Estado | Qué dejó o qué le falta |
 |---|---|---|---|
@@ -22,9 +22,10 @@
 | 1.0.1 | Equilibrio entre figuras. **Hecha** | — |
 | 1.1 | Lo que el autor corrija al jugar, y arreglos de celular y computador reales | El autor juega y dice |
 | 1.2.0 | Mitos, historia y diálogos en portugués; botones del mando cambiables; el reto del día. **Hecha** | — |
-| 1.3 | Diálogos especiales entre parientes y enemigos de mito, y El Umbral que cambia según tu final | Nadie |
-| 1.4 | Eco: un rival que pelea como tú y se manda como archivo | Nadie |
-| 1.5 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |
+| 1.3.0 | La luz: 28 recursos de dibujo dentro de la tinta, día y noche, cuatro niveles de calidad. **Hecha** | — |
+| 1.4 | Diálogos especiales entre parientes y enemigos de mito, y El Umbral que cambia según tu final | Nadie |
+| 1.5 | Eco: un rival que pelea como tú y se manda como archivo | Nadie |
+| 1.6 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |
 | 2.0 | Auditoría completa, mudanza a privado y Steam | El autor da la orden |
 
 ## Qué hay que ver para pasar de fase

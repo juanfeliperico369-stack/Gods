@@ -1,19 +1,30 @@
 // Once lugares hechos con piezas simples y mucha tinta. El público no es adorno: cada creyente se pinta del color del dios que va ganando la fe.
 import * as THREE from 'three';
-import { P } from '../datos/idiomas.js'; import { materialMundo, TRAMA, G } from './tinta.js'; import { azar } from '../nucleo/azar.js'; import { bola, cono, cil, caja, aro } from './cuerpo.js';
+import { P } from '../datos/idiomas.js'; import { materialMundo, TRAMA, CIELO, G } from './tinta.js'; import { azar } from '../nucleo/azar.js'; import { bola, cono, cil, caja, aro } from './cuerpo.js';
 // cielo: arriba, medio, abajo · suelo claro/oscuro · piedra · acento · luz
 export const LUGARES = {
-  olimpo: { n: 'La Mesa Vacía|The Empty Table', c: ['2b3aa8', 'f2a65a', 'ffe3b0'], s: ['e4dcf0', 'b8a8d8'], p: 'efe8ff', a: 'f2b632', niebla: 'd8a88a', sombra: '3a2a8a', esc: [0, 2, 4, 5, 7, 9, 11], tipo: 'columnas' },
-  duat: { n: 'El Duat|The Duat', c: ['101a4a', '7a2f7a', 'f28a3a'], s: ['e0a860', 'b8743a'], p: 'd89a52', a: '2ac0c8', niebla: '8a4a6a', sombra: '4a1a4a', esc: [0, 1, 4, 5, 7, 8, 10], tipo: 'duat' },
-  fresno: { n: 'La Raíz del Fresno|The Root of the Ash', c: ['0e2a4a', '2a8a9a', 'c8f0e0'], s: ['b8d0e0', '7a9ab8'], p: '6a5a78', a: '6affd0', niebla: '5a9aa8', sombra: '1a2a5a', esc: [0, 2, 3, 5, 7, 8, 10], tipo: 'fresno' },
-  mictlan: { n: 'Nueve Escalones|Nine Steps', c: ['3a0e2a', 'c42a3a', 'ffc04a'], s: ['c87a4a', '8a3a3a'], p: 'b04a3a', a: '2ad0a0', niebla: 'a83a3a', sombra: '4a0a3a', esc: [0, 3, 5, 6, 7, 10], tipo: 'piramide' },
-  kailash: { n: 'Donde Baila el Final|Where the End Dances', c: ['1a1a6a', '8a4ac0', 'ffb0d0'], s: ['d0b8e8', '9a7ac8'], p: 'a888d0', a: 'ff8a2a', niebla: 'a078c8', sombra: '2a1a7a', esc: [0, 1, 4, 5, 7, 8, 11], tipo: 'montana' },
-  cueva: { n: 'La Cueva de la Luz|The Cave of Light', c: ['e8503a', 'ffb86a', 'fff0c8'], s: ['e8e0d8', 'c0a8a8'], p: 'd8302a', a: '2a4aa0', niebla: 'f0a078', sombra: '7a2a5a', esc: [0, 2, 3, 7, 8], tipo: 'torii' },
-  orun: { n: 'La Encrucijada|The Crossroads', c: ['1a4a3a', 'e0a02a', 'ffe88a'], s: ['c87a3a', '9a4a2a'], p: '7a4a2a', a: 'e8302a', niebla: 'c89a4a', sombra: '4a1a2a', esc: [0, 2, 4, 7, 9], tipo: 'baobab' },
-  babel: { n: 'La Torre Sin Terminar|The Unfinished Tower', c: ['1a2a6a', '4a7ac0', 'f0d8a0'], s: ['d8b888', 'a88058'], p: 'c89a60', a: '2a5ac0', niebla: '9aa0b8', sombra: '2a2a6a', esc: [0, 1, 3, 5, 7, 8, 10], tipo: 'zigurat' },
-  laguna: { n: 'La Laguna|The Lagoon', c: ['0e3a5a', '2ab08a', 'e8f0a0'], s: ['6ab08a', '3a7a6a'], p: '5a8a6a', a: 'f5c02a', niebla: '5ab0a0', sombra: '0e3a5a', esc: [0, 3, 5, 7, 10], tipo: 'laguna' },
-  mercado: { n: 'El Mercado de lo Nuevo|The Market of the New', c: ['14103a', '6a1a8a', 'ff4a8a'], s: ['4a4a7a', '2a2a5a'], p: '3a3a6a', a: '3af0e0', niebla: '5a2a8a', sombra: '14103a', esc: [0, 2, 3, 6, 7, 10], tipo: 'ciudad' },
-  fuego: { n: 'La Primera Fogata|The First Fire', c: ['05040e', '0e0a24', '2a1a3a'], s: ['4a3a5a', '2a2038'], p: '3a2a4a', a: 'ff9a3a', niebla: '0e0a20', sombra: '08061a', esc: [0, 1, 3, 6, 7, 10], tipo: 'fogata' }
+  olimpo: { n: 'La Mesa Vacía|The Empty Table', c: ['2b3aa8', 'f2a65a', 'ffe3b0'], s: ['e4dcf0', 'b8a8d8'], p: 'efe8ff', a: 'f2b632', niebla: 'd8a88a', sombra: '3a2a8a', esc: [0, 2, 4, 5, 7, 9, 11], tipo: 'columnas',
+    mat: 'marmol', exp: .88, pf: .8, pe: .3, refl: .75, nie: .016, h: .66, estr: .35, monte: [.7, .5, 3, 0], cubre: .43, aire: [0, 'ffe8b0', -.02, .035, .9] },
+  duat: { n: 'El Duat|The Duat', c: ['101a4a', '7a2f7a', 'f28a3a'], s: ['e0a860', 'b8743a'], p: 'd89a52', a: '2ac0c8', niebla: '8a4a6a', sombra: '4a1a4a', esc: [0, 1, 4, 5, 7, 8, 10], tipo: 'duat',
+    mat: 'arenisca', pf: 1, pe: .32, refl: .3, caus: .12, nie: .03, h: .71, estr: 1, monte: [.45, .05, 8, 0], cubre: .52, aire: [0, 'ffd08a', .05, .03, .6] },
+  fresno: { n: 'La Raíz del Fresno|The Root of the Ash', c: ['0e2a4a', '2a8a9a', 'c8f0e0'], s: ['b8d0e0', '7a9ab8'], p: '6a5a78', a: '6affd0', niebla: '5a9aa8', sombra: '1a2a5a', esc: [0, 2, 3, 5, 7, 8, 10], tipo: 'fresno',
+    mat: 'corteza', pf: .8, pe: .36, refl: .45, nie: .034, h: .33, estr: .5, monte: [1, .8, 5, 0], cubre: .42, aire: [2, 'f4fcff', .55, .035, .2] },
+  mictlan: { n: 'Nueve Escalones|Nine Steps', c: ['3a0e2a', 'c42a3a', 'ffc04a'], s: ['c87a4a', '8a3a3a'], p: 'b04a3a', a: '2ad0a0', niebla: 'a83a3a', sombra: '4a0a3a', esc: [0, 3, 5, 6, 7, 10], tipo: 'piramide',
+    mat: 'arenisca', pf: 1, pe: .3, refl: .16, nie: .034, h: .735, estr: .4, monte: [.9, .7, 12, 0], cubre: .46, aire: [1, 'ff8a3a', -.75, .04, 1.4] },
+  kailash: { n: 'Donde Baila el Final|Where the End Dances', c: ['1a1a6a', '8a4ac0', 'ffb0d0'], s: ['d0b8e8', '9a7ac8'], p: 'a888d0', a: 'ff8a2a', niebla: 'a078c8', sombra: '2a1a7a', esc: [0, 1, 4, 5, 7, 8, 11], tipo: 'montana',
+    mat: 'roca', pf: .9, pe: .3, refl: .35, nie: .024, h: .3, estr: .5, monte: [1.5, 1, 2, 0], cubre: .44, aire: [3, 'ff9ac8', .45, .075, 0] },
+  cueva: { n: 'La Cueva de la Luz|The Cave of Light', c: ['e8503a', 'ffb86a', 'fff0c8'], s: ['e8e0d8', 'c0a8a8'], p: 'd8302a', a: '2a4aa0', niebla: 'f0a078', sombra: '7a2a5a', esc: [0, 2, 3, 7, 8], tipo: 'torii',
+    mat: 'corteza', exp: .93, pf: .7, pe: .34, refl: .5, nie: .024, h: .285, estr: 0, monte: [.9, .4, 21, 0], cubre: .47, aire: [3, 'ffc0d0', .5, .08, 0] },
+  orun: { n: 'La Encrucijada|The Crossroads', c: ['1a4a3a', 'e0a02a', 'ffe88a'], s: ['c87a3a', '9a4a2a'], p: '7a4a2a', a: 'e8302a', niebla: 'c89a4a', sombra: '4a1a2a', esc: [0, 2, 4, 7, 9], tipo: 'baobab',
+    mat: 'arenisca', pf: .9, pe: .3, refl: .12, nie: .02, h: .64, estr: .1, monte: [.35, .1, 6, 0], cubre: .5, aire: [0, 'ffd060', -.05, .035, 1] },
+  babel: { n: 'La Torre Sin Terminar|The Unfinished Tower', c: ['1a2a6a', '4a7ac0', 'f0d8a0'], s: ['d8b888', 'a88058'], p: 'c89a60', a: '2a5ac0', niebla: '9aa0b8', sombra: '2a2a6a', esc: [0, 1, 3, 5, 7, 8, 10], tipo: 'zigurat',
+    mat: 'arenisca', pf: 1, pe: .34, refl: .2, nie: .018, h: .43, estr: .1, monte: [.6, .3, 9, 0], cubre: .4, aire: [0, 'fff0c8', .04, .03, .5] },
+  laguna: { n: 'La Laguna|The Lagoon', c: ['0e3a5a', '2ab08a', 'e8f0a0'], s: ['6ab08a', '3a7a6a'], p: '5a8a6a', a: 'f5c02a', niebla: '5ab0a0', sombra: '0e3a5a', esc: [0, 3, 5, 7, 10], tipo: 'laguna',
+    mat: 'roca', pf: .8, pe: .3, refl: .95, caus: 1, nie: .034, h: .38, estr: .3, monte: [1, .3, 17, 0], cubre: .43, aire: [1, 'f8f080', -.12, .04, 1.8] },
+  mercado: { n: 'El Mercado de lo Nuevo|The Market of the New', c: ['14103a', '6a1a8a', 'ff4a8a'], s: ['4a4a7a', '2a2a5a'], p: '3a3a6a', a: '3af0e0', niebla: '5a2a8a', sombra: '14103a', esc: [0, 2, 3, 6, 7, 10], tipo: 'ciudad',
+    mat: 'panel', pf: .9, pe: .3, refl: .95, nie: .036, h: .9, estr: 1, monte: [1.1, 0, 4, 1], cubre: .5, noche: 1, sat: 1.18, aire: [2, 'aab8ff', 1.6, .022, .8] },
+  fuego: { n: 'La Primera Fogata|The First Fire', c: ['05040e', '0e0a24', '2a1a3a'], s: ['4a3a5a', '2a2038'], p: '3a2a4a', a: 'ff9a3a', niebla: '0e0a20', sombra: '08061a', esc: [0, 1, 3, 6, 7, 10], tipo: 'fogata',
+    mat: 'roca', pf: 1, pe: .3, refl: .22, nie: .034, h: .02, estr: 1, monte: [.7, .6, 7, 0], cubre: .5, noche: 1, aire: [1, 'ffb04a', -.9, .035, 1.8] }
 };
 for (const k in LUGARES) { LUGARES[k].n = P(LUGARES[k].n); LUGARES[k].id = k; }
 class Piezas {
@@ -26,19 +37,24 @@ class Piezas {
   geo() { const g = new THREE.BufferGeometry(), f = (a, n) => new THREE.Float32BufferAttribute(a, n); g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3)); g.setAttribute('brillo', f(this.b, 1)); g.setIndex(this.i); return g; }
 }
 export { Piezas };
-export function cielo(L) {
-  const u = { ...G, a: { value: new THREE.Color('#' + L.c[0]) }, m: { value: new THREE.Color('#' + L.c[1]) }, b: { value: new THREE.Color('#' + L.c[2]) }, uEstrellas: { value: L.tipo === 'fogata' || L.tipo === 'ciudad' || L.tipo === 'duat' ? 1 : .35 } };
-  const m = new THREE.Mesh(new THREE.SphereGeometry(90, 28, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: u, vertexShader: 'varying vec3 d; void main(){ d=normalize(position); vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
-    fragmentShader: `varying vec3 d; uniform vec3 a,m,b; uniform float uAlto,uTiempo,uEstrellas,uEstilo; ${TRAMA}
-void main(){ vec3 q=normalize(d); float h=q.y; vec2 px=gl_FragCoord.xy*(150./uAlto); float an=atan(q.x,q.z);
- float nub=sin(an*5.+sin(h*14.+uTiempo*.05)*1.6)*.045+sin(an*11.-uTiempo*.03)*.022; float t=clamp((h+nub+.06)*1.55,0.,1.); t=floor(t*7.)/7.+trama(px*.7,fract(t*7.)*.62)/7.;
- vec3 c=t<.42?mix(b,m,t/.42):mix(m,a,(t-.42)/.58);
- float ray=step(.93,sin(an*22.+uTiempo*.04)); c=mix(c,b,ray*.16*(1.-t));
- vec2 s=vec2(an*26.,h*42.); float r=ruido(s); vec2 f=fract(s)-.5; c+=step(.965,r)*step(length(f),.10+.08*fract(r*91.))*uEstrellas*smoothstep(.12,.4,h);
+// El cielo sale del panorama HDR que fabrica luz.js; aquí se imprime en tintas planas
+export function cielo() {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(90, 28, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...G }, vertexShader: 'varying vec3 d; void main(){ d=normalize(position); vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
+    fragmentShader: `varying vec3 d; uniform float uAlto,uEstilo,uTrama; ${TRAMA} ${CIELO}
+void main(){ vec3 c=cieloDe(normalize(d),1.,gl_FragCoord.xy*(150./uAlto));
  if(uEstilo>1.5&&uEstilo<2.5) c=vec3(dot(c,vec3(.3,.59,.11)))*vec3(1.,.97,.92); if(uEstilo>3.5){ float g=dot(c,vec3(.3,.59,.11)); c=g<.28?vec3(.09,.06,.2):g<.55?vec3(.93,.22,.3):vec3(1.,.82,.22); }
- gl_FragColor=vec4(c,1.);
+ gl_FragColor=salida(c);
  #include <colorspace_fragment>
-}` })); m.frustumCulled = false; m.renderOrder = -10; return m;
+}` })); m.frustumCulled = false; m.renderOrder = 10; return m; // al final: solo se pinta lo que quedó libre
+}
+// Geometría procedural: rocas talladas por ruido, distintas en cada lugar
+const RO = {}; export function roca(k) {
+  if (RO[k]) return RO[k]; const g = new THREE.SphereGeometry(1, 9, 7), P = g.attributes.position, r = azar('roca' + k), c = [...Array(7)].map(() => { const v = new THREE.Vector3(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize(); return [v, r.entre(.55, .92)]; }), v = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); let q = 1; for (const [n, d] of c) { const a = v.dot(n); if (a > d) q = Math.min(q, d / a); } v.multiplyScalar(q); P.setXYZ(i, v.x, v.y * .8, v.z); } const h = g.toNonIndexed(); h.computeVertexNormals(); h.setIndex([...Array(h.attributes.position.count).keys()]); return RO[k] = h;
+}
+// Suelo lejano levantado por ruido fractal alrededor de la arena
+function terreno(sem, alto, y) {
+  const g = new THREE.RingGeometry(17, 88, 72, 14); g.rotateX(-Math.PI / 2); const P = g.attributes.position, r = azar('t' + sem), f = [...Array(5)].map((_, i) => [r.entre(.04, .09) * (i + 1), r() * 6.3, r() * 6.3, 1 / (i + 1)]); for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), d = Math.hypot(x, z); let h = 0; for (const [a, b, c, w] of f) h += (1 - Math.abs(Math.sin(x * a + b + Math.sin(z * a * .7 + c) * 1.3))) * w; P.setY(i, y + h * alto * Math.min(1, (d - 15) / 34)); } g.computeVertexNormals(); return g;
 }
 export function creaArena(id, o = {}) {
   const L = LUGARES[id], g = new THREE.Group(), z = new Piezas(), r = azar(id), [s1, s2] = L.s, ring = (n, f) => { for (let k = 0; k < n; k++) f(k, k / n * Math.PI * 2); }, en = (a, d, y = 0) => [Math.sin(a) * d, y, Math.cos(a) * d];
@@ -58,16 +74,19 @@ export function creaArena(id, o = {}) {
   if (T === 'laguna') { z.pon(anillo(30, 20), [0, -1.1, 0], 1, [-90, 0, 0], '1a7a8a', .15); for (let k = 1; k < 5; k++) z.pon(anillo(10 + k * 4, .16), [0, -1.05, 0], 1, [-90, 0, 0], '8af0d8', .6); ring(12, (k, a) => { const s = 7 + (k % 4) * 3; z.pon(bola(), en(a, 34, -3), [s * 1.6, s, s * 1.2], 0, k % 2 ? '2a6a5a' : '3a8a5a'); }); ring(26, (k, a) => { z.pon(cil(5), en(a, 11.4, -.1), [.09, 1.8, .09], [r.entre(-8, 8), 0, r.entre(-8, 8)], '7a8a5a'); for (let j = 0; j < 5; j++) z.pon(bola(), en(a + (j - 2) * .025, 11.4, .8), [.1, .14, .42], [-40, a * 57 + j * 72, 0], j % 2 ? '8ab07a' : 'b0d08a'); }); z.pon(cil(10), [0, -.8, -17], [2.6, .4, 1.5], 0, 'a8703a'); z.pon(cono(4), [0, .6, -17], [.5, 1.8, .5], 0, L.a, .5); }
   if (T === 'ciudad') { ring(26, (k, a) => { const d = 20 + (k % 4) * 6, h = 8 + r() * 20; z.pon(caja(), en(a, d, h / 2 - 6), [4 + r() * 2, h, 4], [0, a * 57.3, 0], k % 2 ? L.p : '2a2a55'); for (let j = 0; j < 7; j++) z.pon(caja(), en(a + r.entre(-.06, .06), d - 2.08, r.entre(-2, h - 7)), [r.entre(.4, 2.2), .3, .08], [0, a * 57.3, 0], [L.a, 'ff4a8a', 'ffd84a'][j % 3], 1); }); ring(8, (k, a) => { z.pon(caja(), en(a, 13, 2.4), [3.6, 2, .2], [0, a * 57.3, 0], '14103a'); z.pon(caja(), en(a, 12.88, 2.4), [3.2, 1.6, .06], [0, a * 57.3, 0], [L.a, 'ff4a8a', 'ffd84a', '8aff6a'][k % 4], .85); z.pon(cil(6), en(a, 13, 0), [.12, 3.4, .12], 0, L.p); }); }
   if (T === 'fogata') { for (let k = 0; k < 7; k++) z.pon(cil(7), [Math.sin(k * .9) * .4, .18 - .0, -10.6 + Math.cos(k * .9) * .4], [.12, 1.5, .12], [70, k * 51, 0], '5a3a28'); for (let k = 0; k < 9; k++) z.pon(cono(6), [Math.sin(k * 2.4) * .28, .7 + (k % 3) * .25, -10.6 + Math.cos(k * 2.4) * .28], [.24, 1.1 + (k % 3) * .4, .24], 0, k % 2 ? 'ff9a3a' : 'ffe07a', 1); ring(22, (k, a) => { const h = 3 + r() * 9; z.pon(cono(5), en(a, 15 + r() * 6, h / 2 - 2), [1.6, h, 1.6], [r.entre(-7, 7), 0, r.entre(-7, 7)], L.p); }); ring(9, (k, a) => { z.pon(bola(), en(a * .8 + .6, 16, 1.4), [.2, .11, .06], [0, a * 45, 0], 'ffffff', 1); z.pon(bola(), en(a * .8 + .64, 16, 1.4), [.2, .11, .06], [0, a * 45, 0], 'ffffff', 1); }); }
-  const m = new THREE.Mesh(z.geo(), materialMundo()); m.frustumCulled = false; g.add(m, cielo(L));
+  // Islas sueltas alrededor y paisaje al fondo
+  if (T !== 'ciudad') ring(16, (k, a) => { const d = r.entre(14.5, 19), y = r.entre(-4.5, -1.6), q = r.entre(.5, 1.5); z.pon(roca(k % 5), en(a + r.entre(-.12, .12), d, y), [q * 1.3, q, q * 1.2], [r() * 40, r() * 360, 0], k % 3 ? L.p : s2); if (k % 4 === 0) z.pon(roca(k % 3), en(a, d - .4, y + q + .7), q * .3, [r() * 90, r() * 90, 0], L.a, .25); });
+  if (!['ciudad', 'laguna', 'fogata'].includes(T)) z.pon(terreno(id, T === 'montana' || T === 'fresno' ? 5 : 2.6, -11), [0, 0, 0], 1, 0, s2);
+  const m = new THREE.Mesh(z.geo(), materialMundo()); m.frustumCulled = false; m.layers.enable(1); g.add(m, cielo());
   // Creyentes
   const N = o.publico ?? 260, cu = new Piezas(); cu.pon(cono(6), [0, .42, 0], [.24, .9, .2], 0, 'ffffff'); cu.pon(bola(), [0, .98, 0], [.15, .17, .15], 0, 'ffffff'); cu.pon(cil(4), [.2, 1.02, 0], [.04, .5, .04], [0, 0, -18], 'ffffff'); cu.pon(cil(4), [-.2, 1.02, 0], [.04, .5, .04], [0, 0, 18], 'ffffff');
   const gi = new THREE.InstancedBufferGeometry().copy(cu.geo()), of = [], fa = []; for (let k = 0; k < N; k++) { const a = r() * 6.283, d = r.entre(10.1, 12.6); of.push(Math.sin(a) * d, -.75 + (d - 10) * .14, Math.cos(a) * d, r.entre(.85, 1.2)); fa.push(k / N, r()); }
   gi.setAttribute('of', new THREE.InstancedBufferAttribute(new Float32Array(of), 4)); gi.setAttribute('fa', new THREE.InstancedBufferAttribute(new Float32Array(fa), 2)); gi.instanceCount = N;
   const up = { ...G, cA: { value: new THREE.Color('#f2b632') }, cB: { value: new THREE.Color('#5a6ad8') }, uFe: { value: .5 }, uBulla: { value: 0 } };
   const pub = new THREE.Mesh(gi, new THREE.ShaderMaterial({ uniforms: up, vertexShader: `attribute vec4 of; attribute vec2 fa; uniform float uTiempo,uBulla; varying vec3 vN; varying vec2 vF; varying float vY; void main(){ vF=fa; vec3 p=position*of.w; float j=max(0.,sin(uTiempo*(5.+fa.y*3.)+fa.y*40.)); p.y+=j*(.05+uBulla*.5); if(position.y>.85&&abs(position.x)>.12) p.y-=.35*(1.-uBulla); float an=atan(of.x,of.z)+3.14159; float c=cos(an),s=sin(an); p.xz=mat2(c,-s,s,c)*p.xz; vN=normalize(normal); vY=position.y; gl_Position=projectionMatrix*viewMatrix*vec4(p+of.xyz,1.); }`,
-    fragmentShader: `uniform vec3 cA,cB,uSombra,uLuz; uniform float uFe,uAlto,uTrama,uEstilo; varying vec3 vN; varying vec2 vF; varying float vY; ${TRAMA} void main(){ vec3 c=vF.x<uFe?cA:cB; c=mix(c,vec3(.94,.88,.86),step(.84,vY)*step(vY,1.17)*.55); c=mix(c*.55,c,.5+.5*step(.4,vF.y)); gl_FragColor=vec4(entinta(c,dot(normalize(vN),uLuz),uAlto,uSombra,uEstilo,uTrama),1.);
+    fragmentShader: `uniform vec3 cA,cB,uSombra,uLuz; uniform float uFe,uAlto,uTrama,uEstilo; varying vec3 vN; varying vec2 vF; varying float vY; ${TRAMA} void main(){ vec3 c=vF.x<uFe?cA:cB; c=mix(c,vec3(.94,.88,.86),step(.84,vY)*step(vY,1.17)*.55); c=mix(c*.55,c,.5+.5*step(.4,vF.y)); float l=dot(normalize(vN),uLuz); gl_FragColor=salida(alumbra(entinta(c,l,uAlto,uSombra,uEstilo,uTrama),l));
  #include <colorspace_fragment>
 }` })); pub.frustumCulled = false; g.add(pub);
-  return { g, L, publico: up, entra() { G.uNiebla.value.set('#' + L.niebla); G.uSombra.value.set('#' + L.sombra); G.uBorde.value.set('#' + L.c[2]); }, libera() { g.traverse(x => { x.geometry?.dispose(); x.material?.dispose(); }); g.parent?.remove(g); } };
+  return { g, L, publico: up, entra() { }, libera() { g.traverse(x => { x.geometry?.dispose(); x.material?.dispose(); }); g.parent?.remove(g); } };
 }
 const an = {}; function anillo(R, t) { return an[R + ',' + t] ||= new THREE.RingGeometry(Math.max(0, R - t), R, 56, 1); }

@@ -11,7 +11,7 @@ Lee primero `docs/RELEVO.md` y `docs/BIBLIA.md`.
 |---|---|
 | `src/nucleo/` | Reglas puras a 60 pasos por segundo: `combate`, `ia`, `cronica`, `progreso`, `dia`, `azar`. Sin pantalla y sin `Math.random` |
 | `src/datos/` | `dioses` (una línea por figura), `historia`, `textos` (es/en), `pt` (portugués, por huella), `idiomas` (menús en 11) |
-| `src/vista/` | Dibujo con Three.js: tinta, cuerpo, poses, figura, arena, efectos, escena |
+| `src/vista/` | Dibujo con Three.js: tinta, luz (sol, cielo, sombras, PBR), lente (posproceso), cuerpo, poses, figura, arena, efectos, escena. La regla de arte está en `docs/ARTE.md`, «La luz» |
 | `src/pelea.js` | Une combate y vista. `src/mundo.js`: El Umbral. `src/ui.js`: pantallas. `src/main.js`: arranque |
 | `src/tienda.js` + `android/play/` | Compras y anuncios. Solo existen si está el puente de Play |
 | `tools/`, `tests/` | Construir y probar |

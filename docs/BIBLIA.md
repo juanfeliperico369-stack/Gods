@@ -1,6 +1,6 @@
 # God Of The Gods · Biblia del juego
 
-*Versión 1.2.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
+*Versión 1.3.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
 
 ## 1. En una frase
 Todos los dioses pelean por escribir el próximo universo, y la tribuna decide en quién cree.

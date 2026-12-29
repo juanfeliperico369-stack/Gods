@@ -54,7 +54,7 @@ const H = (c) => c[0] === '#' ? c : '#' + c;
 export function creaCuerpo(look, o = {}) {
   const L = { ...look, ...(o.piel || {}) }, m = new Malla(), ex = L.ex, piel = H(L.piel), ropa = H(L.ropa), metal = H(L.metal), ac = H(L.acento), br = H(L.brillo), osc = mezcla(piel, '#1a0f2e', .28);
   const T = L.cuerpo, fem = T === 'f' || (T === 's' && L.id !== 'tiamat'), W = T === 'g' ? 1.24 : T === 'm' ? 1.08 : T === 'd' ? .84 : T === 't' ? .92 : .8, tun = T === 't' || ex.includes('r'), sier = T === 's', nube = T === 'n';
-  const manga = tun ? ropa : null, muslo = tun ? ropa : (T === 'm' && !ex.includes('k') ? ropa : piel);
+  const manga = tun ? ropa : null, calza = !tun && !sier && !ex.includes('k') && !['maquina', 'cthulhu'].includes(L.id), muslo = tun ? ropa : calza ? mezcla(ropa, '#1a0f2e', .34) : piel; // nadie sale sin ropa: el que no lleva faldón lleva calzas
   if (!nube) {
     // Tronco: pecho ancho, cintura marcada
     const pc = fem || tun ? ropa : piel, C = fem ? .72 : .88;
@@ -76,7 +76,7 @@ export function creaCuerpo(look, o = {}) {
     if (ex.includes('h')) for (const s of ['L', 'R']) { m.pieza(bola(), 'ho' + s, { p: [LADO[s] * .03, .05, 0], s: [.13 * W, .09, .13 * W], r: [0, 0, -14 * LADO[s]] }, metal); m.pieza(cono(6), 'ho' + s, { p: [LADO[s] * .09, .13, 0], s: [.035, .12, .035], r: [0, 0, -40 * LADO[s]] }, metal); }
     // Piernas, o cola de serpiente
     if (!sier) for (const s of ['L', 'R']) {
-      const S = LADO[s], B = BASE['mu' + s], h = 'mu' + s, r = 'ro' + s, f = 'pi' + s, A = W * (fem ? 1.06 : 1), x = B[0], y = B[1], bota = ex.includes('k') || T === 'm' ? metal : piel;
+      const S = LADO[s], B = BASE['mu' + s], h = 'mu' + s, r = 'ro' + s, f = 'pi' + s, A = W * (fem ? 1.06 : 1), x = B[0], y = B[1], bota = ex.includes('k') || calza || T === 'm' ? metal : piel;
       m.anillos([[x - S * .02, y + .03, 0, .105 * A, .11 * A, 'cad', h, .4, ropa], [x, y - .06, 0, .115 * A, .122 * A, h, 'cad', .2, muslo], [x + S * .008, y - .2, .005, .102 * A, .11 * A, h, 0, 0, muslo], [x + S * .018, y - .36, .005, .074 * A, .078 * A, h, 0, 0, muslo], [x + S * .02, y - .44, .012, .066 * A, .07 * A, h, r, .4, muslo],
         [x + S * .02, y - .5, .01, .062 * A, .066 * A, r, h, .2, muslo], [x + S * .02, y - .6, -.014, .073 * A, .084 * A, r, 0, 0, bota], [x + S * .02, y - .75, -.004, .052 * A, .056 * A, r, 0, 0, bota], [x + S * .02, y - .88, 0, .042 * A, .046 * A, r, f, .4, bota]], 10);
       m.pieza(bola(), f, { p: [0, -.04, .055], s: [.056 * A, .044, .125 * A] }, bota); if (bota === metal) m.pieza(bola(), r, { p: [0, .0, .05 * A], s: [.06 * A, .07, .045 * A] }, ac);
@@ -102,10 +102,10 @@ export function creaCuerpo(look, o = {}) {
   if (ex.includes('z') && !nube) m.pieza(aro(.04), 'cad', { p: [0, -.93, 0], s: [.42, .42, .42], r: [90, 0, 0] }, br, 1);
   // Bendición del jugador: aureolas y máscaras de la tienda
   for (const c of o.adornos || []) ADORNOS[c]?.(m, { metal, ac, br, ropa });
-  const g = m.geo(), bones = HUESOS.map(([n]) => { const b = new THREE.Bone(); b.name = n; return b; });
+  const g = m.geo(), zona = (() => { const q = [piel, metal].map(c => new THREE.Color(c)), a = g.attributes.color, z = new Float32Array(a.count); for (let i = 0; i < a.count; i++) z[i] = q.findIndex(c => Math.abs(c.r - a.getX(i)) + Math.abs(c.g - a.getY(i)) + Math.abs(c.b - a.getZ(i)) < 1e-4) + 1; return z; })(); g.setAttribute('mater', new THREE.BufferAttribute(zona, 1)); const bones = HUESOS.map(([n]) => { const b = new THREE.Bone(); b.name = n; return b; });
   HUESOS.forEach(([n, p, x, y, z], i) => { bones[i].position.set(x, y, z); if (p) bones[IDX[p]].add(bones[i]); });
   const grupo = new THREE.Group(), mat = material(), lin = materialLinea(), malla = new THREE.SkinnedMesh(g, mat), borde = new THREE.SkinnedMesh(g, lin); malla.add(bones[0]); malla.updateMatrixWorld(true);
-  const sk = new THREE.Skeleton(bones); malla.bind(sk); borde.bind(sk, malla.bindMatrix); malla.frustumCulled = borde.frustumCulled = false; grupo.add(malla, borde); grupo.scale.setScalar(L.esc);
+  const sk = new THREE.Skeleton(bones); malla.bind(sk); borde.bind(sk, malla.bindMatrix); malla.frustumCulled = borde.frustumCulled = false; malla.layers.enable(1); grupo.add(malla, borde); grupo.scale.setScalar(L.esc);
   mat.uniforms.uBrillo.value.set(br);
   return { grupo, malla, borde, mat, lin, huesos: Object.fromEntries(bones.map(b => [b.name, b])), base: Object.fromEntries(HUESOS.map(h => [h[0], h.slice(2)])), look: L, nube, sier, libera() { g.dispose(); mat.dispose(); lin.dispose(); sk.dispose(); } };
 }

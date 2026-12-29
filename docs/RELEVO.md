@@ -1,6 +1,6 @@
 # Relevo · God Of The Gods
 
-*28 de diciembre de 2026 · versión 1.2.0 · rama `claude/upbeat-bell-dh083d`.*
+*29 de diciembre de 2026 · versión 1.3.0 · rama `claude/upbeat-bell-dh083d`.*
 
 ## Prompt maestro
 Copia desde aquí en la IA que siga:
@@ -28,9 +28,9 @@ Copia desde aquí en la IA que siga:
 
 ## Lo que sigue
 1. Lo que el autor diga después de jugar.
-2. Probar en aparatos reales: celular modesto, Windows y Mac.
+2. Probar en aparatos reales: celular modesto, Windows y Mac. Lo primero, si la calidad automática deja el juego fluido con el dibujo nuevo.
 3. Que alguien de Brasil lea la historia y los mitos (`src/datos/pt.js`).
-4. La versión 1.3: diálogos entre parientes y enemigos de mito, y El Umbral que cambia según tu final.
+4. La versión 1.4: diálogos entre parientes y enemigos de mito, y El Umbral que cambia según tu final.
 5. Los códigos reales de anuncios cuando el autor tenga cuenta.
 6. La auditoría: `PROMPT-AUDITORIA.md`.
 
@@ -52,6 +52,9 @@ Copia desde aquí en la IA que siga:
 Las construcciones de Android piden la llave por variables de entorno. La tiene el autor.
 
 ## Trampas conocidas
+- El dibujo tiene una sola regla de arte (`ARTE.md`, «La luz»): los efectos entran a la tinta, no van encima. Todo material termina en `salida(c)`; si escribes el color directo, se salta el revelado ACES.
+- En el nivel 0 no hay lente: `uDirecto` y `uFino` lo dicen. Cualquier efecto caro va detrás de `uFino`.
+- Una textura de sombra sin limpiar da error de la tarjeta: se crean con `Luz.mapa()`.
 - El combate (`src/nucleo/`) no sabe nada de la pantalla. Si metes ahí algo visual, la simulación deja de servir.
 - El azar sale siempre de `azar.js`. `Math.random` en el núcleo rompe la repetición.
 - `docs/HISTORIA.md` y `docs/PANTEON.md` se generan: edita `src/datos/`.

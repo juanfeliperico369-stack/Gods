@@ -1,6 +1,6 @@
 # Cómo está el proyecto hoy
 
-*28 de diciembre de 2026 · versión 1.2.0.*
+*29 de diciembre de 2026 · versión 1.3.0.*
 
 ## En corto
 El juego está completo y se puede jugar de principio a fin. **No está listo para vender:** nadie lo ha jugado todavía fuera de este equipo, y faltan decisiones y cuentas que solo puede abrir el autor.
@@ -10,8 +10,9 @@ El juego está completo y se puede jugar de principio a fin. **No está listo pa
 |---|---|
 | 8.580 combates entre las 66 figuras | Ninguno se queda pegado. Duran 42 segundos en promedio |
 | Equilibrio | Todas ganan entre el 40 % (Rangda) y el 60 % (Atenea) de sus combates |
-| Conexiones: 100 combates, 124 textos de menú en 11 idiomas, 1.165 textos largos en tres | Todo existe y se encuentra |
+| Conexiones: 100 combates, 126 textos de menú en 11 idiomas, 1.165 textos largos en tres | Todo existe y se encuentra |
 | 17 pantallas en un celular simulado de 412 × 860 | Nada se sale ni hay botones pequeños |
+| Dibujo: 11 lugares, 5 tintas y 4 niveles | Sin errores gráficos ni pantallas negras, en un navegador sin tarjeta gráfica |
 | Cálculo por cuadro | 0,04 milésimas de segundo |
 | Reto del día | 800 fechas revisadas: igual para todos y sin repetir figura. Una ronda completa jugada en portugués |
 | Botones del mando | Cambio probado con un mando simulado |
@@ -19,7 +20,7 @@ El juego está completo y se puede jugar de principio a fin. **No está listo pa
 | Paquete de Google Play | Construido, con anuncios de prueba |
 
 ## Lo que nadie ha comprobado
-- **En un celular real:** velocidad, calor, sonido y toque. La medida de velocidad es de las reglas, no del dibujo.
+- **En un celular real:** velocidad, calor, sonido y toque. La medida de velocidad es de las reglas, no del dibujo. El dibujo de la 1.3 pide más: la calidad automática debería ajustarlo, pero nadie lo ha visto en un aparato real.
 - **En Windows y Mac:** los programas se construyeron desde Linux y no se han abierto.
 - **Compras y anuncios:** necesitan la cuenta de Play.
 - **Los idiomas:** ninguna persona nativa los leyó, y el portugués trae ahora toda la historia.
