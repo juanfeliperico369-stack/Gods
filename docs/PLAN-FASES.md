@@ -36,3 +36,6 @@
 - **8 → 9:** 60 cuadros por segundo en un celular de unos 150 USD, con calidad automática.
 - **9 → 10:** cuatro de cada cinco personas terminan el primer canto sin que nadie les explique.
 - **10 → publicar:** cero hallazgos graves en la auditoría y las preguntas de `PREGUNTAS-PENDIENTES.md` contestadas.
+
+## Puente entre las historias (29‑dic)
+Pedido del autor: conectar los universos sin que ninguna historia dependa de otra. Estado: **En proceso**. Las reglas, el mapa y el texto propuesto para este juego están en `PUENTE.md`; falta que el autor lo apruebe para ponerlo.
