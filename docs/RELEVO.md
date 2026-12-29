@@ -1,6 +1,6 @@
 # Relevo · God Of The Gods
 
-*29 de diciembre de 2026 · versión 1.5.0 · rama `claude/upbeat-bell-dh083d`.*
+*29 de diciembre de 2026 · versión 1.6.0 · rama `claude/upbeat-bell-dh083d`.*
 
 ## Prompt maestro
 Copia desde aquí en la IA que siga:
@@ -30,7 +30,7 @@ Copia desde aquí en la IA que siga:
 1. Lo que el autor diga después de jugar.
 2. Probar en aparatos reales: celular modesto, Windows y Mac. Lo primero, si la calidad automática deja el juego fluido con el dibujo nuevo.
 3. Que alguien de Brasil lea la historia y los mitos (`src/datos/pt.js`).
-4. La versión 1.6: compras y códigos reales de anuncios, cuando el autor tenga cuenta.
+4. La versión 1.7: compras y códigos reales de anuncios, cuando el autor tenga cuenta.
 5. La auditoría: `PROMPT-AUDITORIA.md`.
 
 ## Comandos
@@ -39,6 +39,7 @@ Copia desde aquí en la IA que siga:
 | Preparar | `npm ci` |
 | Construir | `npm run construir` |
 | Prueba corta (20 segundos) | `npm run prueba` |
+| Favores, templo y Juicio (1 segundo) | `node tests/mundo.mjs` |
 | Solo el Eco (3 segundos) | `node tests/eco.mjs` |
 | Prueba en navegador (1 minuto) | `node tests/navegador.cjs` |
 | Historia y panteón en documento | `node tools/libro.mjs` |
@@ -52,6 +53,7 @@ Copia desde aquí en la IA que siga:
 Las construcciones de Android piden la llave por variables de entorno. La tiene el autor.
 
 ## Trampas conocidas
+- Los favores ponen sus puntos en las esquinas entre parcelas porque ahí nunca hay piedras. Si cambias `M` en `mundo.js`, cambia `CELDA` en `favores.js`.
 - El Eco guarda cuentas, no teclas. Si cambias el número de situaciones o acciones en `eco.js`, los ecos viejos dejan de servir: sube el `GOTG1` del texto.
 - La cabeza del rival cambia el equilibrio: después de tocar `ia.js`, corre `node tools/equilibrio.mjs`.
 - Un lazo nuevo va en `src/datos/lazos.js` (`a b~dice a~dice b~remata a~remata b`) y pide su portugués. La prueba revisa que las dos figuras existan.

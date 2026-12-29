@@ -1,6 +1,6 @@
 # God Of The Gods · Biblia del juego
 
-*Versión 1.5.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
+*Versión 1.6.0. Lo que aquí se dice es lo que hace el juego hoy. La historia completa está en `HISTORIA.md` y las figuras en `PANTEON.md`.*
 
 ## 1. En una frase
 Todos los dioses pelean por escribir el próximo universo, y la tribuna decide en quién cree.
@@ -60,7 +60,8 @@ Cada figura rompe una regla del juego. Son catorce:
 |---|---|
 | Historia | «El Último Censo»: 10 cantos, 100 combates, decisiones de Fe, Razón o Caos y 4 finales |
 | Crónicas | Siete combates con dos velas, reliquias y eventos. Quien perdió contigo puede volver |
-| El Umbral | Mundo sin borde de diez paisajes: altares, cofres, gente que se vuelve creyente y dioses que retar. Después del final cambia: hay un mundo por cada desenlace, y se pasa de uno a otro en la mesa de la llegada |
+| El Umbral | Mundo sin borde de diez paisajes: altares, cofres, gente que se vuelve creyente y dioses que retar. Después del final cambia: hay un mundo por cada desenlace, y se pasa de uno a otro en la mesa de la llegada. La gente pide favores, tus creyentes levantan un templo y los dioses olvidados que venciste tienen tumba |
+| Juicio | Solo Herejía: quince casos, tres velas y el reloj. Escoges qué hizo una figura, o a quién le dirías una acusación |
 | Cuentas viejas | 45 parejas que se conocen de su mito. Hablan antes de pelear, rematan al final y dan 25 % más de experiencia |
 | Versus | Contra la máquina o dos personas en el mismo aparato |
 | Eco | Después de tres combates hay un rival que pelea como tú: pega, se cubre y se mueve en tus mismas proporciones. Se manda como texto o archivo y no lleva mejoras |
@@ -73,7 +74,7 @@ Cada figura rompe una regla del juego. Son catorce:
 - **Cien niveles.** Terminar la historia deja en el nivel 77. El resto sale de las crónicas, el torneo y El Umbral.
 - **Óbolos:** la moneda del juego. No se vende. Abre dioses y cosméticos antes de su nivel.
 - **Espíritu:** un punto por nivel en Cuerpo, Mente, Fe, Verdad o Caos. No cuenta en el versus de dos personas.
-- **Creyentes:** se ganan en El Umbral y dan algo de fe al empezar.
+- **Creyentes:** se ganan en El Umbral, sobre todo con favores. Dan algo de fe al empezar y permiten levantar el templo, que no da ventaja.
 - Nada de lo que se compra da ventaja.
 
 ## 8. Dos que no pelean

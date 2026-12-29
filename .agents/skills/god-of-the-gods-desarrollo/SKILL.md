@@ -44,3 +44,7 @@ Seco, cercano, con humor negro. Se ríe del dios, nunca de quien reza. Español 
 ## Eco
 - `src/nucleo/eco.js`: `Ojo` cuenta lo que hace la persona, `Eco` pelea con esas cuentas, `escribeEco` y `leeEco` lo mandan y reciben. Todo lo que llega de afuera pasa por `limpiaEco`.
 - Prueba: `node tests/eco.mjs`.
+
+## Favores, templo y Juicio
+- Reglas en `src/nucleo/favores.js` y `juicio.js`; textos en `src/datos/favores.js`; dibujo en `src/vista/templo.js`; el mundo los une en `src/mundo.js`.
+- Prueba: `node tests/mundo.mjs`.

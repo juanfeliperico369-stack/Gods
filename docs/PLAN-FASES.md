@@ -25,7 +25,8 @@
 | 1.3.0 | La luz: 28 recursos de dibujo dentro de la tinta, día y noche, cuatro niveles de calidad. **Hecha** | — |
 | 1.4.0 | **Hecha.** Diálogos especiales entre parientes y enemigos de mito, y El Umbral que cambia según tu final | Nadie |
 | 1.5.0 | **Hecha.** Eco: un rival que pelea como tú y se manda como archivo | Nadie |
-| 1.6 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |
+| 1.6.0 | **Hecha.** Favores de la gente, templo, tumbas y el Juicio | Nadie |
+| 1.7 | Compras y anuncios reales, y la prueba cerrada de Google Play | Cuentas de Play y AdMob del autor |
 | 2.0 | Auditoría completa, mudanza a privado y Steam | El autor da la orden |
 
 ## Qué hay que ver para pasar de fase

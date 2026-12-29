@@ -26,6 +26,8 @@
 | iPhone | No completado | Pide una Mac y cuenta de Apple. Mientras tanto se juega en Safari |
 | Once idiomas | En proceso | Menús y combate en 11. Historia y mitos en español, inglés y portugués; los demás ven inglés |
 | Diálogos entre parientes y enemigos de mito | Completado | 45 parejas en `src/datos/lazos.js`. Las palabras son inventadas; el motivo sale del mito |
+| El Umbral con favores, templo y tumbas | Completado | `src/nucleo/favores.js`, `src/vista/templo.js`. Nada da ventaja al pelear |
+| El Juicio: un modo solo de Herejía | Completado | `src/nucleo/juicio.js` |
 | Eco: un rival que pelea como tú | Completado | `src/nucleo/eco.js`. Se manda como texto o archivo |
 | Que machacar un botón no baste | Completado | El rival lee la costumbre (`src/nucleo/ia.js`). Al principio todavía sirve |
 | El Umbral cambia según tu final | Completado | Cinco mundos en `src/datos/umbral.js`; se cambian en la mesa de la llegada |

@@ -1,6 +1,6 @@
 # Cómo está el proyecto hoy
 
-*29 de diciembre de 2026 · versión 1.5.0.*
+*29 de diciembre de 2026 · versión 1.6.0.*
 
 ## En corto
 El juego está completo y se puede jugar de principio a fin. **No está listo para vender:** nadie lo ha jugado todavía fuera de este equipo, y faltan decisiones y cuentas que solo puede abrir el autor.
@@ -9,15 +9,16 @@ El juego está completo y se puede jugar de principio a fin. **No está listo pa
 | Prueba | Resultado |
 |---|---|
 | 17.160 combates entre las 66 figuras | Ninguno se queda pegado. Duran 42 segundos en promedio |
-| Equilibrio | Todas ganan entre el 42 % (La Llorona) y el 61 % (Atenea) de sus combates |
-| Conexiones: 100 combates, 128 textos de menú en 11 idiomas, 1.435 textos largos en tres | Todo existe y se encuentra |
-| 20 pantallas en un celular simulado de 412 × 860 | Nada se sale ni hay botones pequeños |
+| Equilibrio | Todas ganan entre el 39 % (Ulf) y el 61 % (Atenea) de sus combates |
+| Conexiones: 100 combates, 130 textos de menú en 11 idiomas, 1.505 textos largos en tres | Todo existe y se encuentra |
+| 23 pantallas en un celular simulado de 412 × 860 | Nada se sale ni hay botones pequeños |
 | Dibujo: 11 lugares, 5 tintas y 4 niveles | Sin errores gráficos ni pantallas negras, en un navegador sin tarjeta gráfica |
 | Cálculo por cuadro | 0,04 milésimas de segundo |
 | Reto del día | 800 fechas revisadas: igual para todos y sin repetir figura. Una ronda completa jugada en portugués |
 | Botones del mando | Cambio probado con un mando simulado |
 | Eco | Imita cuatro maneras de jugar muy distintas con menos de 22 puntos de diferencia sobre 100. Rechaza textos cortados o alterados |
 | Machacar un botón | Gana siempre contra los rivales del comienzo y 13 % contra los del final |
+| Favores | 4.000 generados y los cuatro tipos jugados de principio a fin por un robot |
 | APK | Construida y firma válida |
 | Paquete de Google Play | Construido, con anuncios de prueba |
 
